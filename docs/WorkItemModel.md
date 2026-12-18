@@ -11,8 +11,6 @@ Name | Type | Description | Notes
 **EntityTypeName** | **WorkItemTypeModel** |  | 
 **IsAutomated** | **bool** |  | 
 **AutoTests** | [**List&lt;AutoTestModel&gt;**](AutoTestModel.md) |  | [optional] 
-**ManualTestId** | **Guid?** |  | [optional] 
-**AutoTestCases** | [**List&lt;AutoTestCaseResult&gt;**](AutoTestCaseResult.md) |  | [optional] 
 **Attachments** | [**List&lt;AttachmentModel&gt;**](AttachmentModel.md) |  | [optional] 
 **SectionPreconditionSteps** | [**List&lt;StepModel&gt;**](StepModel.md) |  | [optional] 
 **SectionPostconditionSteps** | [**List&lt;StepModel&gt;**](StepModel.md) |  | [optional] 

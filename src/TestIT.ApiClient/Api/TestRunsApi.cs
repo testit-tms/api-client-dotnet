@@ -28,24 +28,6 @@ namespace TestIT.ApiClient.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <returns>TestRunV2ApiResult</returns>
-        TestRunV2ApiResult ApiV2TestRunsByAutoTestCasesPost(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default);
-
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <returns>ApiResponse of TestRunV2ApiResult</returns>
-        ApiResponse<TestRunV2ApiResult> ApiV2TestRunsByAutoTestCasesPostWithHttpInfo(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default);
-        /// <summary>
         /// Delete multiple test runs
         /// </summary>
         /// <remarks>
@@ -575,29 +557,6 @@ namespace TestIT.ApiClient.Api
     public interface ITestRunsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TestRunV2ApiResult</returns>
-        System.Threading.Tasks.Task<TestRunV2ApiResult> ApiV2TestRunsByAutoTestCasesPostAsync(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TestRunV2ApiResult)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TestRunV2ApiResult>> ApiV2TestRunsByAutoTestCasesPostWithHttpInfoAsync(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete multiple test runs
         /// </summary>
@@ -1404,137 +1363,6 @@ namespace TestIT.ApiClient.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
-        }
-
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <returns>TestRunV2ApiResult</returns>
-        public TestRunV2ApiResult ApiV2TestRunsByAutoTestCasesPost(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default)
-        {
-            TestIT.ApiClient.Client.ApiResponse<TestRunV2ApiResult> localVarResponse = ApiV2TestRunsByAutoTestCasesPostWithHttpInfo(createTestRunAndFillByAutoTestCasesApiModel);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <returns>ApiResponse of TestRunV2ApiResult</returns>
-        public TestIT.ApiClient.Client.ApiResponse<TestRunV2ApiResult> ApiV2TestRunsByAutoTestCasesPostWithHttpInfo(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default)
-        {
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = createTestRunAndFillByAutoTestCasesApiModel;
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Cookies) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<TestRunV2ApiResult>("/api/v2/testRuns/byAutoTestCases", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("ApiV2TestRunsByAutoTestCasesPost", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TestRunV2ApiResult</returns>
-        public async System.Threading.Tasks.Task<TestRunV2ApiResult> ApiV2TestRunsByAutoTestCasesPostAsync(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            TestIT.ApiClient.Client.ApiResponse<TestRunV2ApiResult> localVarResponse = await ApiV2TestRunsByAutoTestCasesPostWithHttpInfoAsync(createTestRunAndFillByAutoTestCasesApiModel, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create TestRun filled with autotests linked to work items of type \&quot;AutoTestCases\&quot; selected by the filter 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="createTestRunAndFillByAutoTestCasesApiModel">Test run model with a filter for work items of type \&quot;AutoTestCases\&quot; and configuration IDs (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TestRunV2ApiResult)</returns>
-        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<TestRunV2ApiResult>> ApiV2TestRunsByAutoTestCasesPostWithHttpInfoAsync(CreateTestRunAndFillByAutoTestCasesApiModel createTestRunAndFillByAutoTestCasesApiModel = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = createTestRunAndFillByAutoTestCasesApiModel;
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Cookies) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("session")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("session", this.Configuration.GetApiKeyWithPrefix("session")));
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TestRunV2ApiResult>("/api/v2/testRuns/byAutoTestCases", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("ApiV2TestRunsByAutoTestCasesPost", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
         }
 
         /// <summary>

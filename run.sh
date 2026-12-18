@@ -4,7 +4,7 @@
 #npm install @openapitools/openapi-generator-cli -g
 
 # Настройка переменных
-FILE_NAME="v2-swagger.json"
+FILE_NAME="swagger_6_0_real_6_0_v2.json"
 NEW_VERSION="5.6.2-TMS-6.0"
 GENERATOR="openapi-generator-cli-7.18.0.jar"
 
