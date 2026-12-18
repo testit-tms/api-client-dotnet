@@ -38269,7 +38269,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Key value pair of custom work item attributes",
             "nullable": true
           },
@@ -41598,9 +41598,7 @@
       },
       "CreateProjectApiModel": {
         "required": [
-          "name",
-          "testCaseCoverageMode",
-          "testStrategy"
+          "name"
         ],
         "type": "object",
         "properties": {
@@ -41630,14 +41628,16 @@
               {
                 "$ref": "#/components/schemas/TestStrategy"
               }
-            ]
+            ],
+            "nullable": true
           },
           "testCaseCoverageMode": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/TestCaseCoverageMode"
               }
-            ]
+            ],
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -42265,7 +42265,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Set of custom attributes associated with the work item",
             "nullable": true
           },
@@ -43157,8 +43157,6 @@
           "isDeleted",
           "isFavorite",
           "name",
-          "testCaseCoverageMode",
-          "testStrategy",
           "type",
           "workflowId",
           "workItemsCount"
@@ -43278,7 +43276,8 @@
                 "$ref": "#/components/schemas/TestStrategy"
               }
             ],
-            "description": "Test strategy of the project"
+            "description": "Test strategy of the project",
+            "nullable": true
           },
           "testCaseCoverageMode": {
             "allOf": [
@@ -43286,7 +43285,8 @@
                 "$ref": "#/components/schemas/TestCaseCoverageMode"
               }
             ],
-            "description": "Coverage mode of test cases of the project"
+            "description": "Coverage mode of test cases of the project",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -46118,7 +46118,7 @@
             "nullable": true
           }
         },
-        "additionalProperties": { }
+        "additionalProperties": {}
       },
       "ProjectApiResult": {
         "required": [
@@ -46129,8 +46129,6 @@
           "isDeleted",
           "isFavorite",
           "name",
-          "testCaseCoverageMode",
-          "testStrategy",
           "type",
           "workflowId",
           "workItemsCount"
@@ -46234,7 +46232,8 @@
                 "$ref": "#/components/schemas/TestStrategy"
               }
             ],
-            "description": "Test strategy of the project"
+            "description": "Test strategy of the project",
+            "nullable": true
           },
           "testCaseCoverageMode": {
             "allOf": [
@@ -46242,7 +46241,8 @@
                 "$ref": "#/components/schemas/TestCaseCoverageMode"
               }
             ],
-            "description": "Coverage mode of test cases of the project"
+            "description": "Coverage mode of test cases of the project",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -50446,7 +50446,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "orderRank": {
             "type": "string",
@@ -51819,7 +51819,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Collection of attributes of work item the test point represents"
           },
           "tags": {
@@ -52097,7 +52097,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "nullable": true
           },
           "tagNames": {
@@ -56123,9 +56123,7 @@
       "UpdateProjectApiModel": {
         "required": [
           "id",
-          "name",
-          "testCaseCoverageMode",
-          "testStrategy"
+          "name"
         ],
         "type": "object",
         "properties": {
@@ -56160,14 +56158,16 @@
               {
                 "$ref": "#/components/schemas/TestStrategy"
               }
-            ]
+            ],
+            "nullable": true
           },
           "testCaseCoverageMode": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/TestCaseCoverageMode"
               }
-            ]
+            ],
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -56395,7 +56395,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Set of custom attributes associated with the work item",
             "nullable": true
           },
@@ -56666,7 +56666,7 @@
             "nullable": true
           }
         },
-        "additionalProperties": { }
+        "additionalProperties": {}
       },
       "WebHookEventType": {
         "enum": [
@@ -57431,7 +57431,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Set of custom attributes associated with the work item"
           },
           "tags": {
@@ -57644,8 +57644,8 @@
           "newAttributeName": {
             "type": "string"
           },
-          "oldValue": { },
-          "newValue": { }
+          "oldValue": {},
+          "newValue": {}
         },
         "additionalProperties": false
       },
@@ -59982,7 +59982,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Work Item attributes",
             "nullable": true
           },
@@ -60163,7 +60163,7 @@
           },
           "attributes": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "Work Item attributes",
             "nullable": true
           },
@@ -60933,8 +60933,8 @@
   },
   "security": [
     {
-      "PrivateToken": [ ],
-      "Cookies": [ ]
+      "PrivateToken": [],
+      "Cookies": []
     }
   ],
   "tags": [

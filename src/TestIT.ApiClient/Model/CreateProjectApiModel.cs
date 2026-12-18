@@ -36,14 +36,14 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets TestStrategy
         /// </summary>
-        [DataMember(Name = "testStrategy", IsRequired = true, EmitDefaultValue = true)]
-        public TestStrategy TestStrategy { get; set; }
+        [DataMember(Name = "testStrategy", EmitDefaultValue = true)]
+        public TestStrategy? TestStrategy { get; set; }
 
         /// <summary>
         /// Gets or Sets TestCaseCoverageMode
         /// </summary>
-        [DataMember(Name = "testCaseCoverageMode", IsRequired = true, EmitDefaultValue = true)]
-        public TestCaseCoverageMode TestCaseCoverageMode { get; set; }
+        [DataMember(Name = "testCaseCoverageMode", EmitDefaultValue = true)]
+        public TestCaseCoverageMode? TestCaseCoverageMode { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateProjectApiModel" /> class.
         /// </summary>
@@ -56,9 +56,9 @@ namespace TestIT.ApiClient.Model
         /// <param name="description">Description of the project.</param>
         /// <param name="isFavorite">Indicates if the project is marked as favorite.</param>
         /// <param name="workflowId">Identifier of the workflow project should use.</param>
-        /// <param name="testStrategy">testStrategy (required).</param>
-        /// <param name="testCaseCoverageMode">testCaseCoverageMode (required).</param>
-        public CreateProjectApiModel(string name = default, string description = default, bool? isFavorite = default, Guid? workflowId = default, TestStrategy testStrategy = default, TestCaseCoverageMode testCaseCoverageMode = default)
+        /// <param name="testStrategy">testStrategy.</param>
+        /// <param name="testCaseCoverageMode">testCaseCoverageMode.</param>
+        public CreateProjectApiModel(string name = default, string description = default, bool? isFavorite = default, Guid? workflowId = default, TestStrategy? testStrategy = default, TestCaseCoverageMode? testCaseCoverageMode = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
