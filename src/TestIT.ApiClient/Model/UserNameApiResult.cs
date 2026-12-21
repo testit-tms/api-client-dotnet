@@ -40,8 +40,8 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UserNameApiResult" /> class.
         /// </summary>
-        /// <param name="id">id (required).</param>
-        /// <param name="name">name.</param>
+        /// <param name="id">Identifier of the user. (required).</param>
+        /// <param name="name">Name of the user. Absent when the user is not found..</param>
         public UserNameApiResult(Guid id = default, string name = default)
         {
             this.Id = id;
@@ -49,14 +49,16 @@ namespace TestIT.ApiClient.Model
         }
 
         /// <summary>
-        /// Gets or Sets Id
+        /// Identifier of the user.
         /// </summary>
+        /// <value>Identifier of the user.</value>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public Guid Id { get; set; }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// Name of the user. Absent when the user is not found.
         /// </summary>
+        /// <value>Name of the user. Absent when the user is not found.</value>
         [DataMember(Name = "name", EmitDefaultValue = true)]
         public string Name { get; set; }
 

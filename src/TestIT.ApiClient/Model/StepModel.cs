@@ -41,16 +41,18 @@ namespace TestIT.ApiClient.Model
         /// Initializes a new instance of the <see cref="StepModel" /> class.
         /// </summary>
         /// <param name="workItem">Nested shared steps are allowed.</param>
+        /// <param name="steps">Filled for auto test cases from the linked autotest.</param>
         /// <param name="id">id (required).</param>
         /// <param name="action">action.</param>
         /// <param name="expected">expected.</param>
         /// <param name="testData">testData.</param>
         /// <param name="comments">comments.</param>
         /// <param name="workItemId">workItemId.</param>
-        public StepModel(SharedStepModel workItem = default, Guid id = default, string action = default, string expected = default, string testData = default, string comments = default, Guid? workItemId = default)
+        public StepModel(SharedStepModel workItem = default, List<StepModel> steps = default, Guid id = default, string action = default, string expected = default, string testData = default, string comments = default, Guid? workItemId = default)
         {
             this.Id = id;
             this.WorkItem = workItem;
+            this.Steps = steps;
             this.Action = action;
             this.Expected = expected;
             this.TestData = testData;
@@ -64,6 +66,13 @@ namespace TestIT.ApiClient.Model
         /// <value>Nested shared steps are allowed</value>
         [DataMember(Name = "workItem", EmitDefaultValue = true)]
         public SharedStepModel WorkItem { get; set; }
+
+        /// <summary>
+        /// Filled for auto test cases from the linked autotest
+        /// </summary>
+        /// <value>Filled for auto test cases from the linked autotest</value>
+        [DataMember(Name = "steps", EmitDefaultValue = true)]
+        public List<StepModel> Steps { get; set; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -128,6 +137,7 @@ namespace TestIT.ApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class StepModel {\n");
             sb.Append("  WorkItem: ").Append(WorkItem).Append("\n");
+            sb.Append("  Steps: ").Append(Steps).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Action: ").Append(Action).Append("\n");
             sb.Append("  Expected: ").Append(Expected).Append("\n");

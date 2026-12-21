@@ -1,12 +1,10 @@
-# TestIT.ApiClient.Model.WorkItemPreviewApiModel
+# TestIT.ApiClient.Model.AutoTestCase
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** |  | 
-**Description** | **string** |  | 
-**Steps** | [**List&lt;WorkItemPreviewStepApiModel&gt;**](WorkItemPreviewStepApiModel.md) |  | 
+**GlobalId** | **long** | Global ID of the auto test case | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

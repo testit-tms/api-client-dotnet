@@ -52,7 +52,9 @@ namespace TestIT.ApiClient.Model
         /// <param name="hasAutomaticDurationTimer">Boolean flag defines if test plan has automatic duration timer.</param>
         /// <param name="attributes">Key value pair of test plan custom attributes.</param>
         /// <param name="tags">Test plan tag names collection.</param>
-        public UpdateTestPlanApiModel(Guid id = default, Guid? lockedById = default, string name = default, DateTime? startDate = default, DateTime? endDate = default, string description = default, string build = default, Guid projectId = default, string productName = default, bool? hasAutomaticDurationTimer = default, Dictionary<string, Object> attributes = default, List<TagApiModel> tags = default)
+        /// <param name="url">Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them..</param>
+        /// <param name="bindDefectsToExternalIssueEnabled">Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified..</param>
+        public UpdateTestPlanApiModel(Guid id = default, Guid? lockedById = default, string name = default, DateTime? startDate = default, DateTime? endDate = default, string description = default, string build = default, Guid projectId = default, string productName = default, bool? hasAutomaticDurationTimer = default, Dictionary<string, Object> attributes = default, List<TagApiModel> tags = default, string url = default, bool? bindDefectsToExternalIssueEnabled = default)
         {
             this.Id = id;
             // to ensure "name" is required (not null)
@@ -71,6 +73,8 @@ namespace TestIT.ApiClient.Model
             this.HasAutomaticDurationTimer = hasAutomaticDurationTimer;
             this.Attributes = attributes;
             this.Tags = tags;
+            this.Url = url;
+            this.BindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
         }
 
         /// <summary>
@@ -158,6 +162,20 @@ namespace TestIT.ApiClient.Model
         public List<TagApiModel> Tags { get; set; }
 
         /// <summary>
+        /// Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.
+        /// </summary>
+        /// <value>Url of the task-tracker issue linked to the test plan. Null leaves the existing link and the issue relation unchanged; set BindDefectsToExternalIssueEnabled to false to remove them.</value>
+        [DataMember(Name = "url", EmitDefaultValue = true)]
+        public string Url { get; set; }
+
+        /// <summary>
+        /// Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.
+        /// </summary>
+        /// <value>Indicates whether created defects are linked to the test plan external issue. Null leaves the existing setting unchanged; when set to true, Url must be specified as well; false disables the linking and removes the existing relation, and removes the linked issue Url too when Url is not specified.</value>
+        [DataMember(Name = "bindDefectsToExternalIssueEnabled", EmitDefaultValue = true)]
+        public bool? BindDefectsToExternalIssueEnabled { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -177,6 +195,8 @@ namespace TestIT.ApiClient.Model
             sb.Append("  HasAutomaticDurationTimer: ").Append(HasAutomaticDurationTimer).Append("\n");
             sb.Append("  Attributes: ").Append(Attributes).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  BindDefectsToExternalIssueEnabled: ").Append(BindDefectsToExternalIssueEnabled).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

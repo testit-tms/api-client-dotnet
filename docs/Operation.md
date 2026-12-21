@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Value** | **Object** |  | [optional] 
+**Value** | **Object** |  | 
 **Path** | **string** |  | [optional] 
 **Op** | **string** |  | [optional] 
 **From** | **string** |  | [optional] 

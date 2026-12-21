@@ -28,53 +28,6 @@ namespace TestIT.ApiClient.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Add test-points to TestPlan with sections
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <returns></returns>
-        [Obsolete]
-        void AddTestPointsWithSections(string id, WorkItemSelectModel workItemSelectModel = default);
-
-        /// <summary>
-        /// Add test-points to TestPlan with sections
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        [Obsolete]
-        ApiResponse<Object> AddTestPointsWithSectionsWithHttpInfo(string id, WorkItemSelectModel workItemSelectModel = default);
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <returns></returns>
-        [Obsolete]
-        void AddWorkItemsWithSections(string id, List<Guid> requestBody = default);
-
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        [Obsolete]
-        ApiResponse<Object> AddWorkItemsWithSectionsWithHttpInfo(string id, List<Guid> requestBody = default);
-        /// <summary>
         /// Get analytics by TestPlan
         /// </summary>
         /// <remarks>
@@ -295,41 +248,6 @@ namespace TestIT.ApiClient.Api
         /// <returns>ApiResponse of TestPlanSummaryModel</returns>
         ApiResponse<TestPlanSummaryModel> ApiV2TestPlansIdSummariesGetWithHttpInfo(string id);
         /// <summary>
-        /// Get TestPoints with last result from TestPlan
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>List&lt;TestPointWithLastResultResponseModel&gt;</returns>
-        [Obsolete]
-        List<TestPointWithLastResultResponseModel> ApiV2TestPlansIdTestPointsLastResultsGet(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
-
-        /// <summary>
-        /// Get TestPoints with last result from TestPlan
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>ApiResponse of List&lt;TestPointWithLastResultResponseModel&gt;</returns>
-        [Obsolete]
-        ApiResponse<List<TestPointWithLastResultResponseModel>> ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
-        /// <summary>
         /// Reset TestPoints status of TestPlan
         /// </summary>
         /// <remarks>
@@ -532,23 +450,25 @@ namespace TestIT.ApiClient.Api
         /// Clone TestPlan
         /// </summary>
         /// <remarks>
-        ///  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        ///  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <returns>TestPlanModel</returns>
-        TestPlanModel Clone(string id);
+        TestPlanModel Clone(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default);
 
         /// <summary>
         /// Clone TestPlan
         /// </summary>
         /// <remarks>
-        ///  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        ///  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <returns>ApiResponse of TestPlanModel</returns>
-        ApiResponse<TestPlanModel> CloneWithHttpInfo(string id);
+        ApiResponse<TestPlanModel> CloneWithHttpInfo(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default);
         /// <summary>
         /// Complete TestPlan
         /// </summary>
@@ -765,60 +685,6 @@ namespace TestIT.ApiClient.Api
     public interface ITestPlansApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
-        /// <summary>
-        /// Add test-points to TestPlan with sections
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task AddTestPointsWithSectionsAsync(string id, WorkItemSelectModel workItemSelectModel = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Add test-points to TestPlan with sections
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<Object>> AddTestPointsWithSectionsWithHttpInfoAsync(string id, WorkItemSelectModel workItemSelectModel = default, System.Threading.CancellationToken cancellationToken = default);
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task AddWorkItemsWithSectionsAsync(string id, List<Guid> requestBody = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<Object>> AddWorkItemsWithSectionsWithHttpInfoAsync(string id, List<Guid> requestBody = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get analytics by TestPlan
         /// </summary>
@@ -1061,43 +927,6 @@ namespace TestIT.ApiClient.Api
         /// <returns>Task of ApiResponse (TestPlanSummaryModel)</returns>
         System.Threading.Tasks.Task<ApiResponse<TestPlanSummaryModel>> ApiV2TestPlansIdSummariesGetWithHttpInfoAsync(string id, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
-        /// Get TestPoints with last result from TestPlan
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;TestPointWithLastResultResponseModel&gt;</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task<List<TestPointWithLastResultResponseModel>> ApiV2TestPlansIdTestPointsLastResultsGetAsync(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Get TestPoints with last result from TestPlan
-        /// </summary>
-        /// <remarks>
-        ///  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </remarks>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;TestPointWithLastResultResponseModel&gt;)</returns>
-        [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<List<TestPointWithLastResultResponseModel>>> ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfoAsync(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
-        /// <summary>
         /// Reset TestPoints status of TestPlan
         /// </summary>
         /// <remarks>
@@ -1325,25 +1154,27 @@ namespace TestIT.ApiClient.Api
         /// Clone TestPlan
         /// </summary>
         /// <remarks>
-        ///  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        ///  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TestPlanModel</returns>
-        System.Threading.Tasks.Task<TestPlanModel> CloneAsync(string id, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<TestPlanModel> CloneAsync(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Clone TestPlan
         /// </summary>
         /// <remarks>
-        ///  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        ///  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TestPlanModel)</returns>
-        System.Threading.Tasks.Task<ApiResponse<TestPlanModel>> CloneWithHttpInfoAsync(string id, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<TestPlanModel>> CloneWithHttpInfoAsync(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Complete TestPlan
         /// </summary>
@@ -1785,300 +1616,6 @@ namespace TestIT.ApiClient.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
-        }
-
-        /// <summary>
-        /// Add test-points to TestPlan with sections 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <returns></returns>
-        [Obsolete]
-        public void AddTestPointsWithSections(string id, WorkItemSelectModel workItemSelectModel = default)
-        {
-            AddTestPointsWithSectionsWithHttpInfo(id, workItemSelectModel);
-        }
-
-        /// <summary>
-        /// Add test-points to TestPlan with sections 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        [Obsolete]
-        public TestIT.ApiClient.Client.ApiResponse<Object> AddTestPointsWithSectionsWithHttpInfo(string id, WorkItemSelectModel workItemSelectModel = default)
-        {
-            // verify the required parameter 'id' is set
-            if (id == null)
-                throw new TestIT.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling TestPlansApi->AddTestPointsWithSections");
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
-            localVarRequestOptions.Data = workItemSelectModel;
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Object>("/api/v2/testPlans/{id}/test-points/withSections", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddTestPointsWithSections", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add test-points to TestPlan with sections 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task AddTestPointsWithSectionsAsync(string id, WorkItemSelectModel workItemSelectModel = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            await AddTestPointsWithSectionsWithHttpInfoAsync(id, workItemSelectModel, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Add test-points to TestPlan with sections 
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="workItemSelectModel">Filter object to retrieve work items for test-suite&#39;s project (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<Object>> AddTestPointsWithSectionsWithHttpInfoAsync(string id, WorkItemSelectModel workItemSelectModel = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'id' is set
-            if (id == null)
-                throw new TestIT.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling TestPlansApi->AddTestPointsWithSections");
-
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
-            localVarRequestOptions.Data = workItemSelectModel;
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Object>("/api/v2/testPlans/{id}/test-points/withSections", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddTestPointsWithSections", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <returns></returns>
-        [Obsolete]
-        public void AddWorkItemsWithSections(string id, List<Guid> requestBody = default)
-        {
-            AddWorkItemsWithSectionsWithHttpInfo(id, requestBody);
-        }
-
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        [Obsolete]
-        public TestIT.ApiClient.Client.ApiResponse<Object> AddWorkItemsWithSectionsWithHttpInfo(string id, List<Guid> requestBody = default)
-        {
-            // verify the required parameter 'id' is set
-            if (id == null)
-                throw new TestIT.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling TestPlansApi->AddWorkItemsWithSections");
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
-            localVarRequestOptions.Data = requestBody;
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Object>("/api/v2/testPlans/{id}/workItems/withSections", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddWorkItemsWithSections", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task AddWorkItemsWithSectionsAsync(string id, List<Guid> requestBody = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            await AddWorkItemsWithSectionsWithHttpInfoAsync(id, requestBody, cancellationToken).ConfigureAwait(false);
-        }
-
-        /// <summary>
-        /// Add WorkItems to TestPlan with Sections as TestSuites  Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="requestBody"> (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<Object>> AddWorkItemsWithSectionsWithHttpInfoAsync(string id, List<Guid> requestBody = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'id' is set
-            if (id == null)
-                throw new TestIT.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling TestPlansApi->AddWorkItemsWithSections");
-
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
-            localVarRequestOptions.Data = requestBody;
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Object>("/api/v2/testPlans/{id}/workItems/withSections", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddWorkItemsWithSections", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
         }
 
         /// <summary>
@@ -3489,219 +3026,6 @@ namespace TestIT.ApiClient.Api
         }
 
         /// <summary>
-        /// Get TestPoints with last result from TestPlan  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>List&lt;TestPointWithLastResultResponseModel&gt;</returns>
-        [Obsolete]
-        public List<TestPointWithLastResultResponseModel> ApiV2TestPlansIdTestPointsLastResultsGet(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
-        {
-            TestIT.ApiClient.Client.ApiResponse<List<TestPointWithLastResultResponseModel>> localVarResponse = ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(id, testerId, skip, take, orderBy, searchField, searchValue);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Get TestPoints with last result from TestPlan  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <returns>ApiResponse of List&lt;TestPointWithLastResultResponseModel&gt;</returns>
-        [Obsolete]
-        public TestIT.ApiClient.Client.ApiResponse<List<TestPointWithLastResultResponseModel>> ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
-        {
-            // verify the required parameter 'id' is set
-            if (id == null)
-                throw new TestIT.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling TestPlansApi->ApiV2TestPlansIdTestPointsLastResultsGet");
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
-            if (testerId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "testerId", testerId));
-            }
-            if (skip != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "Skip", skip));
-            }
-            if (take != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "Take", take));
-            }
-            if (orderBy != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "OrderBy", orderBy));
-            }
-            if (searchField != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "SearchField", searchField));
-            }
-            if (searchValue != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "SearchValue", searchValue));
-            }
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Get<List<TestPointWithLastResultResponseModel>>("/api/v2/testPlans/{id}/testPoints/lastResults", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("ApiV2TestPlansIdTestPointsLastResultsGet", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Get TestPoints with last result from TestPlan  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of List&lt;TestPointWithLastResultResponseModel&gt;</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task<List<TestPointWithLastResultResponseModel>> ApiV2TestPlansIdTestPointsLastResultsGetAsync(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            TestIT.ApiClient.Client.ApiResponse<List<TestPointWithLastResultResponseModel>> localVarResponse = await ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfoAsync(id, testerId, skip, take, orderBy, searchField, searchValue, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Get TestPoints with last result from TestPlan  Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-        /// </summary>
-        /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
-        /// <param name="testerId"> (optional)</param>
-        /// <param name="skip">Amount of items to be skipped (offset) (optional)</param>
-        /// <param name="take">Amount of items to be taken (limit) (optional)</param>
-        /// <param name="orderBy">SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional)</param>
-        /// <param name="searchField">Property name for searching (optional)</param>
-        /// <param name="searchValue">Value for searching (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (List&lt;TestPointWithLastResultResponseModel&gt;)</returns>
-        [Obsolete]
-        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<List<TestPointWithLastResultResponseModel>>> ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfoAsync(string id, Guid? testerId = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'id' is set
-            if (id == null)
-                throw new TestIT.ApiClient.Client.ApiException(400, "Missing required parameter 'id' when calling TestPlansApi->ApiV2TestPlansIdTestPointsLastResultsGet");
-
-
-            TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = TestIT.ApiClient.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
-            if (testerId != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "testerId", testerId));
-            }
-            if (skip != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "Skip", skip));
-            }
-            if (take != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "Take", take));
-            }
-            if (orderBy != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "OrderBy", orderBy));
-            }
-            if (searchField != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "SearchField", searchField));
-            }
-            if (searchValue != null)
-            {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("", "SearchValue", searchValue));
-            }
-
-            // authentication (PrivateToken) required
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", this.Configuration.GetApiKeyWithPrefix("Authorization"));
-            }
-            // authentication (Identity.Application) required
-            // cookie parameter support
-            if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("backoffice")))
-            {
-                localVarRequestOptions.Cookies.Add(new Cookie("backoffice", this.Configuration.GetApiKeyWithPrefix("backoffice")));
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.GetAsync<List<TestPointWithLastResultResponseModel>>("/api/v2/testPlans/{id}/testPoints/lastResults", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("ApiV2TestPlansIdTestPointsLastResultsGet", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
         /// Reset TestPoints status of TestPlan  Use case  User sets test plan identifier  User sets test points identifiers  User runs method execution  System reset test points statuses of test plan
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
@@ -5004,24 +4328,26 @@ namespace TestIT.ApiClient.Api
         }
 
         /// <summary>
-        /// Clone TestPlan  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        /// Clone TestPlan  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <returns>TestPlanModel</returns>
-        public TestPlanModel Clone(string id)
+        public TestPlanModel Clone(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default)
         {
-            TestIT.ApiClient.Client.ApiResponse<TestPlanModel> localVarResponse = CloneWithHttpInfo(id);
+            TestIT.ApiClient.Client.ApiResponse<TestPlanModel> localVarResponse = CloneWithHttpInfo(id, cloneTestPlanApiModel);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Clone TestPlan  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        /// Clone TestPlan  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <returns>ApiResponse of TestPlanModel</returns>
-        public TestIT.ApiClient.Client.ApiResponse<TestPlanModel> CloneWithHttpInfo(string id)
+        public TestIT.ApiClient.Client.ApiResponse<TestPlanModel> CloneWithHttpInfo(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -5030,6 +4356,7 @@ namespace TestIT.ApiClient.Api
             TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -5044,6 +4371,7 @@ namespace TestIT.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = cloneTestPlanApiModel;
 
             // authentication (PrivateToken) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))
@@ -5070,26 +4398,28 @@ namespace TestIT.ApiClient.Api
         }
 
         /// <summary>
-        /// Clone TestPlan  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        /// Clone TestPlan  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of TestPlanModel</returns>
-        public async System.Threading.Tasks.Task<TestPlanModel> CloneAsync(string id, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<TestPlanModel> CloneAsync(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            TestIT.ApiClient.Client.ApiResponse<TestPlanModel> localVarResponse = await CloneWithHttpInfoAsync(id, cancellationToken).ConfigureAwait(false);
+            TestIT.ApiClient.Client.ApiResponse<TestPlanModel> localVarResponse = await CloneWithHttpInfoAsync(id, cloneTestPlanApiModel, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Clone TestPlan  Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+        /// Clone TestPlan  Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="id">Test plan internal (guid format) or global (int format) identifier</param>
+        /// <param name="cloneTestPlanApiModel">Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TestPlanModel)</returns>
-        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<TestPlanModel>> CloneWithHttpInfoAsync(string id, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<TestPlanModel>> CloneWithHttpInfoAsync(string id, CloneTestPlanApiModel cloneTestPlanApiModel = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'id' is set
             if (id == null)
@@ -5099,6 +4429,7 @@ namespace TestIT.ApiClient.Api
             TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -5114,6 +4445,7 @@ namespace TestIT.ApiClient.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("id", TestIT.ApiClient.Client.ClientUtils.ParameterToString(id)); // path parameter
+            localVarRequestOptions.Data = cloneTestPlanApiModel;
 
             // authentication (PrivateToken) required
             if (!string.IsNullOrEmpty(this.Configuration.GetApiKeyWithPrefix("Authorization")))

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **ModifiedById** | **Guid?** |  | [optional] 
 **Data** | [**WorkItemSearchQueryModel**](WorkItemSearchQueryModel.md) |  | [optional] 
 **ProjectId** | **Guid** |  | 
-**FieldsToShow** | **Object** |  | [optional] 
+**FieldsToShow** | **Object** |  | 
 **Name** | **string** |  | 
 **Id** | **Guid** | Unique ID of the entity | 
 **IsDeleted** | **bool** | Indicates if the entity is deleted | 

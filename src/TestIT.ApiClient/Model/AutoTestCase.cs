@@ -27,30 +27,31 @@ using OpenAPIDateConverter = TestIT.ApiClient.Client.OpenAPIDateConverter;
 namespace TestIT.ApiClient.Model
 {
     /// <summary>
-    /// AutoTestCaseResult
+    /// AutoTestCase
     /// </summary>
-    [DataContract(Name = "AutoTestCaseResult")]
-    public partial class AutoTestCaseResult : IValidatableObject
+    [DataContract(Name = "AutoTestCase")]
+    public partial class AutoTestCase : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AutoTestCaseResult" /> class.
+        /// Initializes a new instance of the <see cref="AutoTestCase" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected AutoTestCaseResult() { }
+        protected AutoTestCase() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="AutoTestCaseResult" /> class.
+        /// Initializes a new instance of the <see cref="AutoTestCase" /> class.
         /// </summary>
-        /// <param name="id">id (required).</param>
-        public AutoTestCaseResult(Guid id = default)
+        /// <param name="globalId">Global ID of the auto test case (required).</param>
+        public AutoTestCase(long globalId = default)
         {
-            this.Id = id;
+            this.GlobalId = globalId;
         }
 
         /// <summary>
-        /// Gets or Sets Id
+        /// Global ID of the auto test case
         /// </summary>
-        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid Id { get; set; }
+        /// <value>Global ID of the auto test case</value>
+        [DataMember(Name = "globalId", IsRequired = true, EmitDefaultValue = true)]
+        public long GlobalId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -59,8 +60,8 @@ namespace TestIT.ApiClient.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class AutoTestCaseResult {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("class AutoTestCase {\n");
+            sb.Append("  GlobalId: ").Append(GlobalId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

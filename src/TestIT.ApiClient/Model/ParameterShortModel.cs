@@ -43,13 +43,15 @@ namespace TestIT.ApiClient.Model
         /// <param name="id">id (required).</param>
         /// <param name="sharedStepId">sharedStepId.</param>
         /// <param name="parameterKeyId">parameterKeyId (required).</param>
+        /// <param name="isDeleted">Indicates that the parameter option is deleted (required).</param>
         /// <param name="value">Value of the parameter (required).</param>
         /// <param name="name">Key of the parameter (required).</param>
         /// <param name="projectIds">projectIds (required).</param>
-        public ParameterShortModel(Guid id = default, Guid? sharedStepId = default, Guid parameterKeyId = default, string value = default, string name = default, List<Guid> projectIds = default)
+        public ParameterShortModel(Guid id = default, Guid? sharedStepId = default, Guid parameterKeyId = default, bool isDeleted = default, string value = default, string name = default, List<Guid> projectIds = default)
         {
             this.Id = id;
             this.ParameterKeyId = parameterKeyId;
+            this.IsDeleted = isDeleted;
             // to ensure "value" is required (not null)
             if (value == null)
             {
@@ -90,6 +92,13 @@ namespace TestIT.ApiClient.Model
         public Guid ParameterKeyId { get; set; }
 
         /// <summary>
+        /// Indicates that the parameter option is deleted
+        /// </summary>
+        /// <value>Indicates that the parameter option is deleted</value>
+        [DataMember(Name = "isDeleted", IsRequired = true, EmitDefaultValue = true)]
+        public bool IsDeleted { get; set; }
+
+        /// <summary>
         /// Value of the parameter
         /// </summary>
         /// <value>Value of the parameter</value>
@@ -120,6 +129,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  SharedStepId: ").Append(SharedStepId).Append("\n");
             sb.Append("  ParameterKeyId: ").Append(ParameterKeyId).Append("\n");
+            sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ProjectIds: ").Append(ProjectIds).Append("\n");

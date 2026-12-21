@@ -27,31 +27,45 @@ using OpenAPIDateConverter = TestIT.ApiClient.Client.OpenAPIDateConverter;
 namespace TestIT.ApiClient.Model
 {
     /// <summary>
-    /// AssignAutoTestCaseIdApiModel
+    /// Model of auto test layer for use in responses.
     /// </summary>
-    [DataContract(Name = "AssignAutoTestCaseIdApiModel")]
-    public partial class AssignAutoTestCaseIdApiModel : IValidatableObject
+    [DataContract(Name = "AutoTestLayerModel")]
+    public partial class AutoTestLayerModel : IValidatableObject
     {
+
         /// <summary>
-        /// Initializes a new instance of the <see cref="AssignAutoTestCaseIdApiModel" /> class.
+        /// Source of the test pyramid layer.
+        /// </summary>
+        /// <value>Source of the test pyramid layer.</value>
+        [DataMember(Name = "source", IsRequired = true, EmitDefaultValue = true)]
+        public LayerSource Source { get; set; }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AutoTestLayerModel" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected AssignAutoTestCaseIdApiModel() { }
+        protected AutoTestLayerModel() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="AssignAutoTestCaseIdApiModel" /> class.
+        /// Initializes a new instance of the <see cref="AutoTestLayerModel" /> class.
         /// </summary>
-        /// <param name="id">Unique ID of the automated test case (required).</param>
-        public AssignAutoTestCaseIdApiModel(Guid id = default)
+        /// <param name="name">Name of the test pyramid layer. (required).</param>
+        /// <param name="source">Source of the test pyramid layer. (required).</param>
+        public AutoTestLayerModel(string name = default, LayerSource source = default)
         {
-            this.Id = id;
+            // to ensure "name" is required (not null)
+            if (name == null)
+            {
+                throw new ArgumentNullException("name is a required property for AutoTestLayerModel and cannot be null");
+            }
+            this.Name = name;
+            this.Source = source;
         }
 
         /// <summary>
-        /// Unique ID of the automated test case
+        /// Name of the test pyramid layer.
         /// </summary>
-        /// <value>Unique ID of the automated test case</value>
-        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid Id { get; set; }
+        /// <value>Name of the test pyramid layer.</value>
+        [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -60,8 +74,9 @@ namespace TestIT.ApiClient.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class AssignAutoTestCaseIdApiModel {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("class AutoTestLayerModel {\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Source: ").Append(Source).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

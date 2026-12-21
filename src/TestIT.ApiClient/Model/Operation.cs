@@ -35,12 +35,22 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Operation" /> class.
         /// </summary>
-        /// <param name="value">value.</param>
+        [JsonConstructorAttribute]
+        protected Operation() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Operation" /> class.
+        /// </summary>
+        /// <param name="value">value (required).</param>
         /// <param name="path">path.</param>
         /// <param name="op">op.</param>
         /// <param name="from">from.</param>
         public Operation(Object value = default, string path = default, string op = default, string from = default)
         {
+            // to ensure "value" is required (not null)
+            if (value == null)
+            {
+                throw new ArgumentNullException("value is a required property for Operation and cannot be null");
+            }
             this.Value = value;
             this.Path = path;
             this.Op = op;
@@ -50,7 +60,7 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets Value
         /// </summary>
-        [DataMember(Name = "value", EmitDefaultValue = true)]
+        [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
         public Object Value { get; set; }
 
         /// <summary>

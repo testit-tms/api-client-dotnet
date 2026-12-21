@@ -45,6 +45,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="attributes">Custom attributes of work item.</param>
         /// <param name="isDeleted">Is result must consist of only actual/deleted work items.</param>
         /// <param name="sectionIds">Collection of section identifiers.</param>
+        /// <param name="namespaceIds">Collection of namespace identifiers.</param>
         /// <param name="createdByIds">Collection of identifiers of users who created work item.</param>
         /// <param name="modifiedByIds">Collection of identifiers of users who applied last modification to work item.</param>
         /// <param name="states">Collection of states of work item.</param>
@@ -63,7 +64,9 @@ namespace TestIT.ApiClient.Model
         /// <param name="links">Specifies a work item filter by its links.</param>
         /// <param name="externalMetadata">Specifies work item filter by its external metadata.</param>
         /// <param name="layers">Specifies auto test case layers to search for.</param>
-        public WorkItemFilterApiModel(string nameOrId = default, List<Guid> includeIds = default, List<Guid> excludeIds = default, List<Guid> projectIds = default, string name = default, List<Guid> ids = default, List<long> globalIds = default, Dictionary<string, List<string>> attributes = default, bool? isDeleted = default, List<Guid> sectionIds = default, List<Guid> createdByIds = default, List<Guid> modifiedByIds = default, List<WorkItemStates> states = default, List<WorkItemPriorityModel> priorities = default, List<WorkItemSourceTypeModel> sourceTypes = default, List<WorkItemTypeModel> types = default, DateTimeRangeSelectorModel createdDate = default, DateTimeRangeSelectorModel modifiedDate = default, Int32RangeSelectorModel duration = default, Int64RangeSelectorModel medianDuration = default, bool? isAutomated = default, List<string> tags = default, List<string> excludeTags = default, List<Guid> autoTestIds = default, List<Guid> workItemVersionIds = default, WorkItemLinkFilterApiModel links = default, WorkItemExternalMetadataFilterApiModel externalMetadata = default, List<string> layers = default)
+        /// <param name="layerSources">Specifies list of auto test case layer sources to search for.</param>
+        /// <param name="externalId">External identifier of the work item.</param>
+        public WorkItemFilterApiModel(string nameOrId = default, List<Guid> includeIds = default, List<Guid> excludeIds = default, List<Guid> projectIds = default, string name = default, List<Guid> ids = default, List<long> globalIds = default, Dictionary<string, List<string>> attributes = default, bool? isDeleted = default, List<Guid> sectionIds = default, List<Guid> namespaceIds = default, List<Guid> createdByIds = default, List<Guid> modifiedByIds = default, List<WorkItemStates> states = default, List<WorkItemPriorityModel> priorities = default, List<WorkItemSourceTypeModel> sourceTypes = default, List<WorkItemTypeModel> types = default, DateTimeRangeSelectorModel createdDate = default, DateTimeRangeSelectorModel modifiedDate = default, Int32RangeSelectorModel duration = default, Int64RangeSelectorModel medianDuration = default, bool? isAutomated = default, List<string> tags = default, List<string> excludeTags = default, List<Guid> autoTestIds = default, List<Guid> workItemVersionIds = default, WorkItemLinkFilterApiModel links = default, WorkItemExternalMetadataFilterApiModel externalMetadata = default, List<string> layers = default, List<LayerSource> layerSources = default, string externalId = default)
         {
             this.NameOrId = nameOrId;
             this.IncludeIds = includeIds;
@@ -75,6 +78,7 @@ namespace TestIT.ApiClient.Model
             this.Attributes = attributes;
             this.IsDeleted = isDeleted;
             this.SectionIds = sectionIds;
+            this.NamespaceIds = namespaceIds;
             this.CreatedByIds = createdByIds;
             this.ModifiedByIds = modifiedByIds;
             this.States = states;
@@ -93,6 +97,8 @@ namespace TestIT.ApiClient.Model
             this.Links = links;
             this.ExternalMetadata = externalMetadata;
             this.Layers = layers;
+            this.LayerSources = layerSources;
+            this.ExternalId = externalId;
         }
 
         /// <summary>
@@ -164,6 +170,13 @@ namespace TestIT.ApiClient.Model
         /// <value>Collection of section identifiers</value>
         [DataMember(Name = "sectionIds", EmitDefaultValue = true)]
         public List<Guid> SectionIds { get; set; }
+
+        /// <summary>
+        /// Collection of namespace identifiers
+        /// </summary>
+        /// <value>Collection of namespace identifiers</value>
+        [DataMember(Name = "namespaceIds", EmitDefaultValue = true)]
+        public List<Guid> NamespaceIds { get; set; }
 
         /// <summary>
         /// Collection of identifiers of users who created work item
@@ -292,6 +305,20 @@ namespace TestIT.ApiClient.Model
         public List<string> Layers { get; set; }
 
         /// <summary>
+        /// Specifies list of auto test case layer sources to search for
+        /// </summary>
+        /// <value>Specifies list of auto test case layer sources to search for</value>
+        [DataMember(Name = "layerSources", EmitDefaultValue = true)]
+        public List<LayerSource> LayerSources { get; set; }
+
+        /// <summary>
+        /// External identifier of the work item
+        /// </summary>
+        /// <value>External identifier of the work item</value>
+        [DataMember(Name = "externalId", EmitDefaultValue = true)]
+        public string ExternalId { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -309,6 +336,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Attributes: ").Append(Attributes).Append("\n");
             sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
             sb.Append("  SectionIds: ").Append(SectionIds).Append("\n");
+            sb.Append("  NamespaceIds: ").Append(NamespaceIds).Append("\n");
             sb.Append("  CreatedByIds: ").Append(CreatedByIds).Append("\n");
             sb.Append("  ModifiedByIds: ").Append(ModifiedByIds).Append("\n");
             sb.Append("  States: ").Append(States).Append("\n");
@@ -327,6 +355,8 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  ExternalMetadata: ").Append(ExternalMetadata).Append("\n");
             sb.Append("  Layers: ").Append(Layers).Append("\n");
+            sb.Append("  LayerSources: ").Append(LayerSources).Append("\n");
+            sb.Append("  ExternalId: ").Append(ExternalId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

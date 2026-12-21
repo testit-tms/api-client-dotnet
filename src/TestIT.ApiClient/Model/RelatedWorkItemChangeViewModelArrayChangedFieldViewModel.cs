@@ -27,43 +27,33 @@ using OpenAPIDateConverter = TestIT.ApiClient.Client.OpenAPIDateConverter;
 namespace TestIT.ApiClient.Model
 {
     /// <summary>
-    /// GenerateWorkItemPreviewsApiResult
+    /// RelatedWorkItemChangeViewModelArrayChangedFieldViewModel
     /// </summary>
-    [DataContract(Name = "GenerateWorkItemPreviewsApiResult")]
-    public partial class GenerateWorkItemPreviewsApiResult : IValidatableObject
+    [DataContract(Name = "RelatedWorkItemChangeViewModelArrayChangedFieldViewModel")]
+    public partial class RelatedWorkItemChangeViewModelArrayChangedFieldViewModel : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="GenerateWorkItemPreviewsApiResult" /> class.
+        /// Initializes a new instance of the <see cref="RelatedWorkItemChangeViewModelArrayChangedFieldViewModel" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected GenerateWorkItemPreviewsApiResult() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="GenerateWorkItemPreviewsApiResult" /> class.
-        /// </summary>
-        /// <param name="previews">previews (required).</param>
-        /// <param name="link">link.</param>
-        public GenerateWorkItemPreviewsApiResult(List<WorkItemPreviewApiModel> previews = default, PreviewsIssueLinkApiResult link = default)
+        /// <param name="oldValue">oldValue.</param>
+        /// <param name="newValue">newValue.</param>
+        public RelatedWorkItemChangeViewModelArrayChangedFieldViewModel(List<RelatedWorkItemChangeViewModel> oldValue = default, List<RelatedWorkItemChangeViewModel> newValue = default)
         {
-            // to ensure "previews" is required (not null)
-            if (previews == null)
-            {
-                throw new ArgumentNullException("previews is a required property for GenerateWorkItemPreviewsApiResult and cannot be null");
-            }
-            this.Previews = previews;
-            this.Link = link;
+            this.OldValue = oldValue;
+            this.NewValue = newValue;
         }
 
         /// <summary>
-        /// Gets or Sets Previews
+        /// Gets or Sets OldValue
         /// </summary>
-        [DataMember(Name = "previews", IsRequired = true, EmitDefaultValue = true)]
-        public List<WorkItemPreviewApiModel> Previews { get; set; }
+        [DataMember(Name = "oldValue", EmitDefaultValue = true)]
+        public List<RelatedWorkItemChangeViewModel> OldValue { get; set; }
 
         /// <summary>
-        /// Gets or Sets Link
+        /// Gets or Sets NewValue
         /// </summary>
-        [DataMember(Name = "link", EmitDefaultValue = true)]
-        public PreviewsIssueLinkApiResult Link { get; set; }
+        [DataMember(Name = "newValue", EmitDefaultValue = true)]
+        public List<RelatedWorkItemChangeViewModel> NewValue { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -72,9 +62,9 @@ namespace TestIT.ApiClient.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class GenerateWorkItemPreviewsApiResult {\n");
-            sb.Append("  Previews: ").Append(Previews).Append("\n");
-            sb.Append("  Link: ").Append(Link).Append("\n");
+            sb.Append("class RelatedWorkItemChangeViewModelArrayChangedFieldViewModel {\n");
+            sb.Append("  OldValue: ").Append(OldValue).Append("\n");
+            sb.Append("  NewValue: ").Append(NewValue).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

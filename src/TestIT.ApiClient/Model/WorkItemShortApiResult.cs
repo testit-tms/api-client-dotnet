@@ -83,7 +83,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="sourceType">Work Item priority level (required).</param>
         /// <param name="isDeleted">Flag determining whether Work Item is deleted (required).</param>
         /// <param name="tagNames">Array of tag names of Work Item.</param>
-        /// <param name="iterations">Set of iterations related to Work Item (required).</param>
+        /// <param name="iterations">Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations. (required).</param>
         /// <param name="links">Set of links related to Work Item (required).</param>
         /// <param name="layer">Test pyramid layer of Work Item.</param>
         public WorkItemShortApiResult(Guid id = default, Guid versionId = default, int versionNumber = default, string name = default, string entityTypeName = default, Guid projectId = default, Guid sectionId = default, string sectionName = default, bool isAutomated = default, long globalId = default, long duration = default, long? medianDuration = default, Dictionary<string, Object> attributes = default, Guid createdById = default, Guid? modifiedById = default, DateTime? createdDate = default, DateTime? modifiedDate = default, WorkItemStates state = default, WorkItemPriorityModel priority = default, WorkItemSourceTypeModel sourceType = default, bool isDeleted = default, List<string> tagNames = default, List<IterationApiResult> iterations = default, List<LinkShortApiResult> links = default, WorkItemLayerApiResult layer = default)
@@ -283,10 +283,11 @@ namespace TestIT.ApiClient.Model
         public List<string> TagNames { get; set; }
 
         /// <summary>
-        /// Set of iterations related to Work Item
+        /// Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.
         /// </summary>
-        /// <value>Set of iterations related to Work Item</value>
+        /// <value>Set of iterations related to Work Item. Incomplete in search responses (ids only / may be empty). Use GET work item by id for full iterations.</value>
         [DataMember(Name = "iterations", IsRequired = true, EmitDefaultValue = true)]
+        [Obsolete]
         public List<IterationApiResult> Iterations { get; set; }
 
         /// <summary>

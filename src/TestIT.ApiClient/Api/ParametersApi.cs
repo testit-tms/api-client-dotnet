@@ -80,7 +80,7 @@ namespace TestIT.ApiClient.Api
         ///  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -91,7 +91,7 @@ namespace TestIT.ApiClient.Api
         /// <param name="searchValue">Value for searching (optional)</param>
         /// <returns>List&lt;ParameterGroupApiResult&gt;</returns>
         [Obsolete]
-        List<ParameterGroupApiResult> ApiV2ParametersGroupsGet(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
+        List<ParameterGroupApiResult> ApiV2ParametersGroupsGet(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
 
         /// <summary>
         /// Get parameters as group
@@ -100,7 +100,7 @@ namespace TestIT.ApiClient.Api
         ///  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -111,7 +111,7 @@ namespace TestIT.ApiClient.Api
         /// <param name="searchValue">Value for searching (optional)</param>
         /// <returns>ApiResponse of List&lt;ParameterGroupApiResult&gt;</returns>
         [Obsolete]
-        ApiResponse<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetWithHttpInfo(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
+        ApiResponse<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetWithHttpInfo(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default);
         /// <summary>
         /// Check existence parameter key in system
         /// </summary>
@@ -488,7 +488,7 @@ namespace TestIT.ApiClient.Api
         ///  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -500,7 +500,7 @@ namespace TestIT.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ParameterGroupApiResult&gt;</returns>
         [Obsolete]
-        System.Threading.Tasks.Task<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetAsync(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetAsync(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Get parameters as group
@@ -509,7 +509,7 @@ namespace TestIT.ApiClient.Api
         ///  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </remarks>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -521,7 +521,7 @@ namespace TestIT.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ParameterGroupApiResult&gt;)</returns>
         [Obsolete]
-        System.Threading.Tasks.Task<ApiResponse<List<ParameterGroupApiResult>>> ApiV2ParametersGroupsGetWithHttpInfoAsync(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<List<ParameterGroupApiResult>>> ApiV2ParametersGroupsGetWithHttpInfoAsync(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Check existence parameter key in system
         /// </summary>
@@ -1347,7 +1347,7 @@ namespace TestIT.ApiClient.Api
         /// Get parameters as group  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -1358,9 +1358,9 @@ namespace TestIT.ApiClient.Api
         /// <param name="searchValue">Value for searching (optional)</param>
         /// <returns>List&lt;ParameterGroupApiResult&gt;</returns>
         [Obsolete]
-        public List<ParameterGroupApiResult> ApiV2ParametersGroupsGet(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
+        public List<ParameterGroupApiResult> ApiV2ParametersGroupsGet(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
         {
-            TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>> localVarResponse = ApiV2ParametersGroupsGetWithHttpInfo(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
+            TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>> localVarResponse = ApiV2ParametersGroupsGetWithHttpInfo(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
             return localVarResponse.Data;
         }
 
@@ -1368,7 +1368,7 @@ namespace TestIT.ApiClient.Api
         /// Get parameters as group  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -1379,7 +1379,7 @@ namespace TestIT.ApiClient.Api
         /// <param name="searchValue">Value for searching (optional)</param>
         /// <returns>ApiResponse of List&lt;ParameterGroupApiResult&gt;</returns>
         [Obsolete]
-        public TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetWithHttpInfo(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
+        public TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetWithHttpInfo(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default)
         {
             TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
 
@@ -1397,9 +1397,9 @@ namespace TestIT.ApiClient.Api
             var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            if (parameterKeyIds != null)
+            if (workItemParameterIds != null)
             {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("multi", "parameterKeyIds", parameterKeyIds));
+                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("multi", "workItemParameterIds", workItemParameterIds));
             }
             if (name != null)
             {
@@ -1462,7 +1462,7 @@ namespace TestIT.ApiClient.Api
         /// Get parameters as group  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -1474,9 +1474,9 @@ namespace TestIT.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of List&lt;ParameterGroupApiResult&gt;</returns>
         [Obsolete]
-        public async System.Threading.Tasks.Task<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetAsync(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<List<ParameterGroupApiResult>> ApiV2ParametersGroupsGetAsync(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>> localVarResponse = await ApiV2ParametersGroupsGetWithHttpInfoAsync(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue, cancellationToken).ConfigureAwait(false);
+            TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>> localVarResponse = await ApiV2ParametersGroupsGetWithHttpInfoAsync(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1484,7 +1484,7 @@ namespace TestIT.ApiClient.Api
         /// Get parameters as group  Use case  User runs method execution  System search parameters  System returns parameters models as groups (listed in the response example)
         /// </summary>
         /// <exception cref="TestIT.ApiClient.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="parameterKeyIds"> (optional)</param>
+        /// <param name="workItemParameterIds"> (optional)</param>
         /// <param name="name"> (optional)</param>
         /// <param name="isDeleted"> (optional)</param>
         /// <param name="projectIds"> (optional)</param>
@@ -1496,7 +1496,7 @@ namespace TestIT.ApiClient.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (List&lt;ParameterGroupApiResult&gt;)</returns>
         [Obsolete]
-        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>>> ApiV2ParametersGroupsGetWithHttpInfoAsync(List<Guid> parameterKeyIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<TestIT.ApiClient.Client.ApiResponse<List<ParameterGroupApiResult>>> ApiV2ParametersGroupsGetWithHttpInfoAsync(List<Guid> workItemParameterIds = default, string name = default, bool? isDeleted = default, List<Guid?> projectIds = default, int? skip = default, int? take = default, string orderBy = default, string searchField = default, string searchValue = default, System.Threading.CancellationToken cancellationToken = default)
         {
 
             TestIT.ApiClient.Client.RequestOptions localVarRequestOptions = new TestIT.ApiClient.Client.RequestOptions();
@@ -1516,9 +1516,9 @@ namespace TestIT.ApiClient.Api
             var localVarAccept = TestIT.ApiClient.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            if (parameterKeyIds != null)
+            if (workItemParameterIds != null)
             {
-                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("multi", "parameterKeyIds", parameterKeyIds));
+                localVarRequestOptions.QueryParameters.Add(TestIT.ApiClient.Client.ClientUtils.ParameterToMultiMap("multi", "workItemParameterIds", workItemParameterIds));
             }
             if (name != null)
             {

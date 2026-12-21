@@ -27,48 +27,31 @@ using OpenAPIDateConverter = TestIT.ApiClient.Client.OpenAPIDateConverter;
 namespace TestIT.ApiClient.Model
 {
     /// <summary>
-    /// PreviewsIssueLinkApiResult
+    /// RelatedTestCaseApiModel
     /// </summary>
-    [DataContract(Name = "PreviewsIssueLinkApiResult")]
-    public partial class PreviewsIssueLinkApiResult : IValidatableObject
+    [DataContract(Name = "RelatedTestCaseApiModel")]
+    public partial class RelatedTestCaseApiModel : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PreviewsIssueLinkApiResult" /> class.
+        /// Initializes a new instance of the <see cref="RelatedTestCaseApiModel" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected PreviewsIssueLinkApiResult() { }
+        protected RelatedTestCaseApiModel() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="PreviewsIssueLinkApiResult" /> class.
+        /// Initializes a new instance of the <see cref="RelatedTestCaseApiModel" /> class.
         /// </summary>
-        /// <param name="title">title (required).</param>
-        /// <param name="url">url (required).</param>
-        public PreviewsIssueLinkApiResult(string title = default, string url = default)
+        /// <param name="id">Unique identifier of the related test case (required).</param>
+        public RelatedTestCaseApiModel(Guid id = default)
         {
-            // to ensure "title" is required (not null)
-            if (title == null)
-            {
-                throw new ArgumentNullException("title is a required property for PreviewsIssueLinkApiResult and cannot be null");
-            }
-            this.Title = title;
-            // to ensure "url" is required (not null)
-            if (url == null)
-            {
-                throw new ArgumentNullException("url is a required property for PreviewsIssueLinkApiResult and cannot be null");
-            }
-            this.Url = url;
+            this.Id = id;
         }
 
         /// <summary>
-        /// Gets or Sets Title
+        /// Unique identifier of the related test case
         /// </summary>
-        [DataMember(Name = "title", IsRequired = true, EmitDefaultValue = true)]
-        public string Title { get; set; }
-
-        /// <summary>
-        /// Gets or Sets Url
-        /// </summary>
-        [DataMember(Name = "url", IsRequired = true, EmitDefaultValue = true)]
-        public string Url { get; set; }
+        /// <value>Unique identifier of the related test case</value>
+        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
+        public Guid Id { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -77,9 +60,8 @@ namespace TestIT.ApiClient.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class PreviewsIssueLinkApiResult {\n");
-            sb.Append("  Title: ").Append(Title).Append("\n");
-            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("class RelatedTestCaseApiModel {\n");
+            sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

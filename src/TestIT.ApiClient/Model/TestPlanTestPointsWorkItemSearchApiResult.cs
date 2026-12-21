@@ -40,6 +40,12 @@ namespace TestIT.ApiClient.Model
         public WorkItemState State { get; set; }
 
         /// <summary>
+        /// Gets or Sets Type
+        /// </summary>
+        [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
+        public WorkItemEntityTypeApiModel Type { get; set; }
+
+        /// <summary>
         /// Gets or Sets Priority
         /// </summary>
         [DataMember(Name = "priority", IsRequired = true, EmitDefaultValue = true)]
@@ -64,12 +70,13 @@ namespace TestIT.ApiClient.Model
         /// <param name="attributes">attributes (required).</param>
         /// <param name="orderRank">orderRank.</param>
         /// <param name="isAutomated">isAutomated (required).</param>
+        /// <param name="type">type (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="priority">priority (required).</param>
         /// <param name="section">section (required).</param>
         /// <param name="created">created (required).</param>
         /// <param name="modified">modified.</param>
-        public TestPlanTestPointsWorkItemSearchApiResult(Guid id = default, long globalId = default, Guid versionId = default, int versionNumber = default, long? medianDuration = default, bool? isDeleted = default, long duration = default, WorkItemState state = default, List<string> tags = default, Dictionary<string, Object> attributes = default, string orderRank = default, bool isAutomated = default, string name = default, WorkItemPriority priority = default, TestPlanTestPointsSectionSearchApiResult section = default, AuditApiResult created = default, AuditApiResult modified = default)
+        public TestPlanTestPointsWorkItemSearchApiResult(Guid id = default, long globalId = default, Guid versionId = default, int versionNumber = default, long? medianDuration = default, bool? isDeleted = default, long duration = default, WorkItemState state = default, List<string> tags = default, Dictionary<string, Object> attributes = default, string orderRank = default, bool isAutomated = default, WorkItemEntityTypeApiModel type = default, string name = default, WorkItemPriority priority = default, TestPlanTestPointsSectionSearchApiResult section = default, AuditApiResult created = default, AuditApiResult modified = default)
         {
             this.Id = id;
             this.GlobalId = globalId;
@@ -90,6 +97,7 @@ namespace TestIT.ApiClient.Model
             }
             this.Attributes = attributes;
             this.IsAutomated = isAutomated;
+            this.Type = type;
             // to ensure "name" is required (not null)
             if (name == null)
             {
@@ -225,6 +233,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Attributes: ").Append(Attributes).Append("\n");
             sb.Append("  OrderRank: ").Append(OrderRank).Append("\n");
             sb.Append("  IsAutomated: ").Append(IsAutomated).Append("\n");
+            sb.Append("  Type: ").Append(Type).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Priority: ").Append(Priority).Append("\n");
             sb.Append("  Section: ").Append(Section).Append("\n");

@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **Id** | **Guid** |  | 
 **LockedById** | **Guid?** |  | [optional] 
 **Tags** | [**List&lt;TagModel&gt;**](TagModel.md) |  | [optional] 
+**Url** | **string** |  | [optional] 
+**BindDefectsToExternalIssueEnabled** | **bool?** | Null does not change the setting, false disables the linking | [optional] 
 **Name** | **string** |  | 
 **StartDate** | **DateTime?** | Used for analytics | [optional] 
 **EndDate** | **DateTime?** | Used for analytics | [optional] 

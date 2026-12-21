@@ -54,6 +54,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="isFlaky">isFlaky (required).</param>
         /// <param name="externalKey">externalKey.</param>
         /// <param name="globalId">globalId (required).</param>
+        /// <param name="autoTestCaseGlobalId">Global identifier of the auto test case work item linked with the autotest.</param>
         /// <param name="isDeleted">isDeleted (required).</param>
         /// <param name="mustBeApproved">mustBeApproved (required).</param>
         /// <param name="createdDate">createdDate (required).</param>
@@ -71,7 +72,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="links">links.</param>
         /// <param name="labels">labels.</param>
         /// <param name="tags">tags.</param>
-        public AutoTestApiResult(Guid id = default, Guid projectId = default, string externalId = default, string name = default, string varNamespace = default, string classname = default, List<AutoTestStepApiResult> steps = default, List<AutoTestStepApiResult> setup = default, List<AutoTestStepApiResult> teardown = default, string title = default, string description = default, bool isFlaky = default, string externalKey = default, long globalId = default, bool isDeleted = default, bool mustBeApproved = default, DateTime createdDate = default, DateTime? modifiedDate = default, Guid createdById = default, Guid? modifiedById = default, Guid? lastTestRunId = default, string lastTestRunName = default, Guid? lastTestResultId = default, ConfigurationShortApiResult lastTestResultConfiguration = default, string lastTestResultOutcome = default, TestStatusApiResult lastTestResultStatus = default, long? stabilityPercentage = default, LayerApiResult layer = default, List<LinkApiResult> links = default, List<LabelApiResult> labels = default, List<string> tags = default)
+        public AutoTestApiResult(Guid id = default, Guid projectId = default, string externalId = default, string name = default, string varNamespace = default, string classname = default, List<AutoTestStepApiResult> steps = default, List<AutoTestStepApiResult> setup = default, List<AutoTestStepApiResult> teardown = default, string title = default, string description = default, bool isFlaky = default, string externalKey = default, long globalId = default, long? autoTestCaseGlobalId = default, bool isDeleted = default, bool mustBeApproved = default, DateTime createdDate = default, DateTime? modifiedDate = default, Guid createdById = default, Guid? modifiedById = default, Guid? lastTestRunId = default, string lastTestRunName = default, Guid? lastTestResultId = default, ConfigurationShortApiResult lastTestResultConfiguration = default, string lastTestResultOutcome = default, TestStatusApiResult lastTestResultStatus = default, long? stabilityPercentage = default, LayerApiResult layer = default, List<LinkApiResult> links = default, List<LabelApiResult> labels = default, List<string> tags = default)
         {
             this.Id = id;
             this.ProjectId = projectId;
@@ -96,6 +97,7 @@ namespace TestIT.ApiClient.Model
             this.Title = title;
             this.Description = description;
             this.ExternalKey = externalKey;
+            this.AutoTestCaseGlobalId = autoTestCaseGlobalId;
             this.ModifiedDate = modifiedDate;
             this.ModifiedById = modifiedById;
             this.LastTestRunId = lastTestRunId;
@@ -194,6 +196,13 @@ namespace TestIT.ApiClient.Model
         /// </summary>
         [DataMember(Name = "globalId", IsRequired = true, EmitDefaultValue = true)]
         public long GlobalId { get; set; }
+
+        /// <summary>
+        /// Global identifier of the auto test case work item linked with the autotest
+        /// </summary>
+        /// <value>Global identifier of the auto test case work item linked with the autotest</value>
+        [DataMember(Name = "autoTestCaseGlobalId", EmitDefaultValue = true)]
+        public long? AutoTestCaseGlobalId { get; set; }
 
         /// <summary>
         /// Gets or Sets IsDeleted
@@ -320,6 +329,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  IsFlaky: ").Append(IsFlaky).Append("\n");
             sb.Append("  ExternalKey: ").Append(ExternalKey).Append("\n");
             sb.Append("  GlobalId: ").Append(GlobalId).Append("\n");
+            sb.Append("  AutoTestCaseGlobalId: ").Append(AutoTestCaseGlobalId).Append("\n");
             sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
             sb.Append("  MustBeApproved: ").Append(MustBeApproved).Append("\n");
             sb.Append("  CreatedDate: ").Append(CreatedDate).Append("\n");

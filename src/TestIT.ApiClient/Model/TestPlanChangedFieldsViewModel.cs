@@ -47,8 +47,10 @@ namespace TestIT.ApiClient.Model
         /// <param name="testResults">testResults.</param>
         /// <param name="locking">locking.</param>
         /// <param name="hasAutomaticDurationTimer">hasAutomaticDurationTimer.</param>
+        /// <param name="url">url.</param>
+        /// <param name="bindDefectsToExternalIssueEnabled">bindDefectsToExternalIssueEnabled.</param>
         /// <param name="attributes">attributes.</param>
-        public TestPlanChangedFieldsViewModel(StringChangedFieldWithDiffsViewModel name = default, StringChangedFieldWithDiffsViewModel description = default, StringChangedFieldWithDiffsViewModel productName = default, StringChangedFieldWithDiffsViewModel build = default, PeriodViewModelChangedFieldViewModel period = default, StringChangedFieldWithDiffsViewModel status = default, StringArrayChangedFieldViewModel tags = default, TestSuiteChangeViewModelChangedFieldViewModel testSuite = default, TestPointChangeViewModelChangedFieldViewModel testPoints = default, TestResultChangeViewModelChangedFieldViewModel testResults = default, BooleanChangedFieldViewModel locking = default, BooleanNullableChangedFieldViewModel hasAutomaticDurationTimer = default, Dictionary<string, CustomAttributeChangeModel> attributes = default)
+        public TestPlanChangedFieldsViewModel(StringChangedFieldWithDiffsViewModel name = default, StringChangedFieldWithDiffsViewModel description = default, StringChangedFieldWithDiffsViewModel productName = default, StringChangedFieldWithDiffsViewModel build = default, PeriodViewModelChangedFieldViewModel period = default, StringChangedFieldWithDiffsViewModel status = default, StringArrayChangedFieldViewModel tags = default, TestSuiteChangeViewModelChangedFieldViewModel testSuite = default, TestPointChangeViewModelChangedFieldViewModel testPoints = default, TestResultChangeViewModelChangedFieldViewModel testResults = default, BooleanChangedFieldViewModel locking = default, BooleanNullableChangedFieldViewModel hasAutomaticDurationTimer = default, StringChangedFieldViewModel url = default, BooleanNullableChangedFieldViewModel bindDefectsToExternalIssueEnabled = default, Dictionary<string, CustomAttributeChangeModel> attributes = default)
         {
             this.Name = name;
             this.Description = description;
@@ -62,6 +64,8 @@ namespace TestIT.ApiClient.Model
             this.TestResults = testResults;
             this.Locking = locking;
             this.HasAutomaticDurationTimer = hasAutomaticDurationTimer;
+            this.Url = url;
+            this.BindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
             this.Attributes = attributes;
         }
 
@@ -138,6 +142,18 @@ namespace TestIT.ApiClient.Model
         public BooleanNullableChangedFieldViewModel HasAutomaticDurationTimer { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        [DataMember(Name = "url", EmitDefaultValue = true)]
+        public StringChangedFieldViewModel Url { get; set; }
+
+        /// <summary>
+        /// Gets or Sets BindDefectsToExternalIssueEnabled
+        /// </summary>
+        [DataMember(Name = "bindDefectsToExternalIssueEnabled", EmitDefaultValue = true)]
+        public BooleanNullableChangedFieldViewModel BindDefectsToExternalIssueEnabled { get; set; }
+
+        /// <summary>
         /// Gets or Sets Attributes
         /// </summary>
         [DataMember(Name = "attributes", EmitDefaultValue = true)]
@@ -163,6 +179,8 @@ namespace TestIT.ApiClient.Model
             sb.Append("  TestResults: ").Append(TestResults).Append("\n");
             sb.Append("  Locking: ").Append(Locking).Append("\n");
             sb.Append("  HasAutomaticDurationTimer: ").Append(HasAutomaticDurationTimer).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  BindDefectsToExternalIssueEnabled: ").Append(BindDefectsToExternalIssueEnabled).Append("\n");
             sb.Append("  Attributes: ").Append(Attributes).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

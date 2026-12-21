@@ -40,28 +40,38 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="FailureCategoryGroupApiResult" /> class.
         /// </summary>
-        /// <param name="fieldValue">Group field value.</param>
-        /// <param name="displayFieldValue">Group display field value.</param>
+        /// <param name="fieldValue">Group field value (required).</param>
+        /// <param name="displayFieldValue">Group display field value (required).</param>
         /// <param name="count">Group entries count (required).</param>
         public FailureCategoryGroupApiResult(Object fieldValue = default, Object displayFieldValue = default, int count = default)
         {
-            this.Count = count;
+            // to ensure "fieldValue" is required (not null)
+            if (fieldValue == null)
+            {
+                throw new ArgumentNullException("fieldValue is a required property for FailureCategoryGroupApiResult and cannot be null");
+            }
             this.FieldValue = fieldValue;
+            // to ensure "displayFieldValue" is required (not null)
+            if (displayFieldValue == null)
+            {
+                throw new ArgumentNullException("displayFieldValue is a required property for FailureCategoryGroupApiResult and cannot be null");
+            }
             this.DisplayFieldValue = displayFieldValue;
+            this.Count = count;
         }
 
         /// <summary>
         /// Group field value
         /// </summary>
         /// <value>Group field value</value>
-        [DataMember(Name = "fieldValue", EmitDefaultValue = true)]
+        [DataMember(Name = "fieldValue", IsRequired = true, EmitDefaultValue = true)]
         public Object FieldValue { get; set; }
 
         /// <summary>
         /// Group display field value
         /// </summary>
         /// <value>Group display field value</value>
-        [DataMember(Name = "displayFieldValue", EmitDefaultValue = true)]
+        [DataMember(Name = "displayFieldValue", IsRequired = true, EmitDefaultValue = true)]
         public Object DisplayFieldValue { get; set; }
 
         /// <summary>

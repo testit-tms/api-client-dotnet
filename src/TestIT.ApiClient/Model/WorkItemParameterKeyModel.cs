@@ -41,9 +41,11 @@ namespace TestIT.ApiClient.Model
         /// Initializes a new instance of the <see cref="WorkItemParameterKeyModel" /> class.
         /// </summary>
         /// <param name="id">id (required).</param>
-        public WorkItemParameterKeyModel(Guid id = default)
+        /// <param name="isDeleted">Indicates that the parameter is deleted (required).</param>
+        public WorkItemParameterKeyModel(Guid id = default, bool isDeleted = default)
         {
             this.Id = id;
+            this.IsDeleted = isDeleted;
         }
 
         /// <summary>
@@ -51,6 +53,13 @@ namespace TestIT.ApiClient.Model
         /// </summary>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public Guid Id { get; set; }
+
+        /// <summary>
+        /// Indicates that the parameter is deleted
+        /// </summary>
+        /// <value>Indicates that the parameter is deleted</value>
+        [DataMember(Name = "isDeleted", IsRequired = true, EmitDefaultValue = true)]
+        public bool IsDeleted { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -61,6 +70,7 @@ namespace TestIT.ApiClient.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class WorkItemParameterKeyModel {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  IsDeleted: ").Append(IsDeleted).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

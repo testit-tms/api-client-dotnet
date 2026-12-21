@@ -230,9 +230,9 @@ namespace TestIT.ApiClient.Model
             }
 
             // TestRunsRetentionPeriodDays (int) minimum
-            if (this.TestRunsRetentionPeriodDays < (int)0)
+            if (this.TestRunsRetentionPeriodDays < (int)1)
             {
-                yield return new ValidationResult("Invalid value for TestRunsRetentionPeriodDays, must be a value greater than or equal to 0.", new [] { "TestRunsRetentionPeriodDays" });
+                yield return new ValidationResult("Invalid value for TestRunsRetentionPeriodDays, must be a value greater than or equal to 1.", new [] { "TestRunsRetentionPeriodDays" });
             }
 
             // MaxActiveTestRunsCount (int) maximum
@@ -242,9 +242,9 @@ namespace TestIT.ApiClient.Model
             }
 
             // MaxActiveTestRunsCount (int) minimum
-            if (this.MaxActiveTestRunsCount < (int)0)
+            if (this.MaxActiveTestRunsCount < (int)1)
             {
-                yield return new ValidationResult("Invalid value for MaxActiveTestRunsCount, must be a value greater than or equal to 0.", new [] { "MaxActiveTestRunsCount" });
+                yield return new ValidationResult("Invalid value for MaxActiveTestRunsCount, must be a value greater than or equal to 1.", new [] { "MaxActiveTestRunsCount" });
             }
 
             yield break;

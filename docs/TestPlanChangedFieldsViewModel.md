@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **TestResults** | [**TestResultChangeViewModelChangedFieldViewModel**](TestResultChangeViewModelChangedFieldViewModel.md) |  | [optional] 
 **Locking** | [**BooleanChangedFieldViewModel**](BooleanChangedFieldViewModel.md) |  | [optional] 
 **HasAutomaticDurationTimer** | [**BooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  | [optional] 
+**Url** | [**StringChangedFieldViewModel**](StringChangedFieldViewModel.md) |  | [optional] 
+**BindDefectsToExternalIssueEnabled** | [**BooleanNullableChangedFieldViewModel**](BooleanNullableChangedFieldViewModel.md) |  | [optional] 
 **Attributes** | [**Dictionary&lt;string, CustomAttributeChangeModel&gt;**](CustomAttributeChangeModel.md) |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

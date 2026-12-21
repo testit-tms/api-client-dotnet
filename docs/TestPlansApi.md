@@ -4,8 +4,6 @@ All URIs are relative to *http://localhost*
 
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
-| [**AddTestPointsWithSections**](TestPlansApi.md#addtestpointswithsections) | **POST** /api/v2/testPlans/{id}/test-points/withSections | Add test-points to TestPlan with sections |
-| [**AddWorkItemsWithSections**](TestPlansApi.md#addworkitemswithsections) | **POST** /api/v2/testPlans/{id}/workItems/withSections | Add WorkItems to TestPlan with Sections as TestSuites |
 | [**ApiV2TestPlansIdAnalyticsGet**](TestPlansApi.md#apiv2testplansidanalyticsget) | **GET** /api/v2/testPlans/{id}/analytics | Get analytics by TestPlan |
 | [**ApiV2TestPlansIdAutobalancePost**](TestPlansApi.md#apiv2testplansidautobalancepost) | **POST** /api/v2/testPlans/{id}/autobalance | Distribute test points between the users |
 | [**ApiV2TestPlansIdConfigurationsGet**](TestPlansApi.md#apiv2testplansidconfigurationsget) | **GET** /api/v2/testPlans/{id}/configurations | Get TestPlan configurations |
@@ -15,7 +13,6 @@ All URIs are relative to *http://localhost*
 | [**ApiV2TestPlansIdLinksGet**](TestPlansApi.md#apiv2testplansidlinksget) | **GET** /api/v2/testPlans/{id}/links | Get Links of TestPlan |
 | [**ApiV2TestPlansIdPatch**](TestPlansApi.md#apiv2testplansidpatch) | **PATCH** /api/v2/testPlans/{id} | Patch test plan |
 | [**ApiV2TestPlansIdSummariesGet**](TestPlansApi.md#apiv2testplansidsummariesget) | **GET** /api/v2/testPlans/{id}/summaries | Get summary by TestPlan |
-| [**ApiV2TestPlansIdTestPointsLastResultsGet**](TestPlansApi.md#apiv2testplansidtestpointslastresultsget) | **GET** /api/v2/testPlans/{id}/testPoints/lastResults | Get TestPoints with last result from TestPlan |
 | [**ApiV2TestPlansIdTestPointsResetPost**](TestPlansApi.md#apiv2testplansidtestpointsresetpost) | **POST** /api/v2/testPlans/{id}/testPoints/reset | Reset TestPoints status of TestPlan |
 | [**ApiV2TestPlansIdTestPointsTesterDelete**](TestPlansApi.md#apiv2testplansidtestpointstesterdelete) | **DELETE** /api/v2/testPlans/{id}/testPoints/tester | Unassign users from multiple test points |
 | [**ApiV2TestPlansIdTestPointsTesterUserIdPost**](TestPlansApi.md#apiv2testplansidtestpointstesteruseridpost) | **POST** /api/v2/testPlans/{id}/testPoints/tester/{userId} | Assign user as a tester to multiple test points |
@@ -35,220 +32,6 @@ All URIs are relative to *http://localhost*
 | [**RestoreTestPlan**](TestPlansApi.md#restoretestplan) | **POST** /api/v2/testPlans/{id}/restore | Restore TestPlan |
 | [**Start**](TestPlansApi.md#start) | **POST** /api/v2/testPlans/{id}/start | Start TestPlan |
 | [**UpdateTestPlan**](TestPlansApi.md#updatetestplan) | **PUT** /api/v2/testPlans | Update TestPlan |
-
-<a id="addtestpointswithsections"></a>
-# **AddTestPointsWithSections**
-> void AddTestPointsWithSections (string id, WorkItemSelectModel workItemSelectModel = null)
-
-Add test-points to TestPlan with sections
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Net.Http;
-using TestIT.ApiClient.Api;
-using TestIT.ApiClient.Client;
-using TestIT.ApiClient.Model;
-
-namespace Example
-{
-    public class AddTestPointsWithSectionsExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "http://localhost";
-            // Configure API key authorization: PrivateToken
-            config.AddApiKey("Authorization", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("Authorization", "Bearer");
-            // Configure API key authorization: Identity.Application
-            config.AddApiKey("backoffice", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("backoffice", "Bearer");
-
-            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
-            var apiInstance = new TestPlansApi(httpClient, config, httpClientHandler);
-            var id = 3fa85f64-5717-4562-b3fc-2c963f66afa6;  // string | Test plan internal (guid format) or global (int format) identifier
-            var workItemSelectModel = new WorkItemSelectModel(); // WorkItemSelectModel | Filter object to retrieve work items for test-suite's project (optional) 
-
-            try
-            {
-                // Add test-points to TestPlan with sections
-                apiInstance.AddTestPointsWithSections(id, workItemSelectModel);
-            }
-            catch (ApiException  e)
-            {
-                Debug.Print("Exception when calling TestPlansApi.AddTestPointsWithSections: " + e.Message);
-                Debug.Print("Status Code: " + e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-#### Using the AddTestPointsWithSectionsWithHttpInfo variant
-This returns an ApiResponse object which contains the response data, status code and headers.
-
-```csharp
-try
-{
-    // Add test-points to TestPlan with sections
-    apiInstance.AddTestPointsWithSectionsWithHttpInfo(id, workItemSelectModel);
-}
-catch (ApiException e)
-{
-    Debug.Print("Exception when calling TestPlansApi.AddTestPointsWithSectionsWithHttpInfo: " + e.Message);
-    Debug.Print("Status Code: " + e.ErrorCode);
-    Debug.Print(e.StackTrace);
-}
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **string** | Test plan internal (guid format) or global (int format) identifier |  |
-| **workItemSelectModel** | [**WorkItemSelectModel**](WorkItemSelectModel.md) | Filter object to retrieve work items for test-suite&#39;s project | [optional]  |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | Successful operation |  -  |
-| **400** | Bad Request |  -  |
-| **401** | Unauthorized |  -  |
-| **403** | Update permission for test plan is required |  -  |
-| **404** | Test suite with provided ID was not found |  -  |
-| **409** | Conflict |  -  |
-| **422** | Shared steps cannot be added to test suite |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-<a id="addworkitemswithsections"></a>
-# **AddWorkItemsWithSections**
-> void AddWorkItemsWithSections (string id, List<Guid> requestBody = null)
-
-Add WorkItems to TestPlan with Sections as TestSuites
-
- Use case  User sets TestPlan identifier  User sets WorkItem identifiers (listed in request example)  User runs method execution  System added WorkItems and Sections to TestPlan  System returns no content response
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Net.Http;
-using TestIT.ApiClient.Api;
-using TestIT.ApiClient.Client;
-using TestIT.ApiClient.Model;
-
-namespace Example
-{
-    public class AddWorkItemsWithSectionsExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "http://localhost";
-            // Configure API key authorization: PrivateToken
-            config.AddApiKey("Authorization", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("Authorization", "Bearer");
-            // Configure API key authorization: Identity.Application
-            config.AddApiKey("backoffice", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("backoffice", "Bearer");
-
-            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
-            var apiInstance = new TestPlansApi(httpClient, config, httpClientHandler);
-            var id = 3fa85f64-5717-4562-b3fc-2c963f66afa6;  // string | Test plan internal (guid format) or global (int format) identifier
-            var requestBody = new List<Guid>(); // List<Guid> |  (optional) 
-
-            try
-            {
-                // Add WorkItems to TestPlan with Sections as TestSuites
-                apiInstance.AddWorkItemsWithSections(id, requestBody);
-            }
-            catch (ApiException  e)
-            {
-                Debug.Print("Exception when calling TestPlansApi.AddWorkItemsWithSections: " + e.Message);
-                Debug.Print("Status Code: " + e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-#### Using the AddWorkItemsWithSectionsWithHttpInfo variant
-This returns an ApiResponse object which contains the response data, status code and headers.
-
-```csharp
-try
-{
-    // Add WorkItems to TestPlan with Sections as TestSuites
-    apiInstance.AddWorkItemsWithSectionsWithHttpInfo(id, requestBody);
-}
-catch (ApiException e)
-{
-    Debug.Print("Exception when calling TestPlansApi.AddWorkItemsWithSectionsWithHttpInfo: " + e.Message);
-    Debug.Print("Status Code: " + e.ErrorCode);
-    Debug.Print(e.StackTrace);
-}
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **string** | Test plan internal (guid format) or global (int format) identifier |  |
-| **requestBody** | [**List&lt;Guid&gt;**](Guid.md) |  | [optional]  |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | Successful operation |  -  |
-| **400** |  TestPlan is locked  Some of configurations do not exist in the project, or they are not active |  -  |
-| **401** | Unauthorized |  -  |
-| **403** | Update permission for TestPlan required |  -  |
-| **404** |  Can&#39;t find a TestPlan with id  Some of workItems do not exist |  -  |
-| **409** | Conflict |  -  |
-| **422** | Can&#39;t put a SharedSteps in the TestSuite |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 <a id="apiv2testplansidanalyticsget"></a>
 # **ApiV2TestPlansIdAnalyticsGet**
@@ -1258,128 +1041,6 @@ catch (ApiException e)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-<a id="apiv2testplansidtestpointslastresultsget"></a>
-# **ApiV2TestPlansIdTestPointsLastResultsGet**
-> List&lt;TestPointWithLastResultResponseModel&gt; ApiV2TestPlansIdTestPointsLastResultsGet (string id, Guid? testerId = null, int? skip = null, int? take = null, string orderBy = null, string searchField = null, string searchValue = null)
-
-Get TestPoints with last result from TestPlan
-
- Use case  User sets test plan identifier  User sets filter (listed in request example)  User runs method execution  System return test points with last result from test plan
-
-### Example
-```csharp
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Net.Http;
-using TestIT.ApiClient.Api;
-using TestIT.ApiClient.Client;
-using TestIT.ApiClient.Model;
-
-namespace Example
-{
-    public class ApiV2TestPlansIdTestPointsLastResultsGetExample
-    {
-        public static void Main()
-        {
-            Configuration config = new Configuration();
-            config.BasePath = "http://localhost";
-            // Configure API key authorization: PrivateToken
-            config.AddApiKey("Authorization", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("Authorization", "Bearer");
-            // Configure API key authorization: Identity.Application
-            config.AddApiKey("backoffice", "YOUR_API_KEY");
-            // Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-            // config.AddApiKeyPrefix("backoffice", "Bearer");
-
-            // create instances of HttpClient, HttpClientHandler to be reused later with different Api classes
-            HttpClient httpClient = new HttpClient();
-            HttpClientHandler httpClientHandler = new HttpClientHandler();
-            var apiInstance = new TestPlansApi(httpClient, config, httpClientHandler);
-            var id = 3fa85f64-5717-4562-b3fc-2c963f66afa6;  // string | Test plan internal (guid format) or global (int format) identifier
-            var testerId = "testerId_example";  // Guid? |  (optional) 
-            var skip = 56;  // int? | Amount of items to be skipped (offset) (optional) 
-            var take = 56;  // int? | Amount of items to be taken (limit) (optional) 
-            var orderBy = "orderBy_example";  // string | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) (optional) 
-            var searchField = "searchField_example";  // string | Property name for searching (optional) 
-            var searchValue = "searchValue_example";  // string | Value for searching (optional) 
-
-            try
-            {
-                // Get TestPoints with last result from TestPlan
-                List<TestPointWithLastResultResponseModel> result = apiInstance.ApiV2TestPlansIdTestPointsLastResultsGet(id, testerId, skip, take, orderBy, searchField, searchValue);
-                Debug.WriteLine(result);
-            }
-            catch (ApiException  e)
-            {
-                Debug.Print("Exception when calling TestPlansApi.ApiV2TestPlansIdTestPointsLastResultsGet: " + e.Message);
-                Debug.Print("Status Code: " + e.ErrorCode);
-                Debug.Print(e.StackTrace);
-            }
-        }
-    }
-}
-```
-
-#### Using the ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo variant
-This returns an ApiResponse object which contains the response data, status code and headers.
-
-```csharp
-try
-{
-    // Get TestPoints with last result from TestPlan
-    ApiResponse<List<TestPointWithLastResultResponseModel>> response = apiInstance.ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo(id, testerId, skip, take, orderBy, searchField, searchValue);
-    Debug.Write("Status Code: " + response.StatusCode);
-    Debug.Write("Response Headers: " + response.Headers);
-    Debug.Write("Response Body: " + response.Data);
-}
-catch (ApiException e)
-{
-    Debug.Print("Exception when calling TestPlansApi.ApiV2TestPlansIdTestPointsLastResultsGetWithHttpInfo: " + e.Message);
-    Debug.Print("Status Code: " + e.ErrorCode);
-    Debug.Print(e.StackTrace);
-}
-```
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **string** | Test plan internal (guid format) or global (int format) identifier |  |
-| **testerId** | **Guid?** |  | [optional]  |
-| **skip** | **int?** | Amount of items to be skipped (offset) | [optional]  |
-| **take** | **int?** | Amount of items to be taken (limit) | [optional]  |
-| **orderBy** | **string** | SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC) | [optional]  |
-| **searchField** | **string** | Property name for searching | [optional]  |
-| **searchValue** | **string** | Value for searching | [optional]  |
-
-### Return type
-
-[**List&lt;TestPointWithLastResultResponseModel&gt;**](TestPointWithLastResultResponseModel.md)
-
-### Authorization
-
-[PrivateToken](../README.md#PrivateToken), [Identity.Application](../README.md#Identity.Application)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Successful operation |  * Pagination-Skip - Skipped amount of items <br>  * Pagination-Take - Taken items <br>  * Pagination-Pages - Expected number of pages <br>  * Pagination-Total-Items - Total count of items <br>  |
-| **400** | Bad Request |  -  |
-| **401** | Unauthorized |  -  |
-| **403** | Read permission for test plan required |  -  |
-| **404** | TestPlan not found |  -  |
-| **409** | Conflict |  -  |
-| **422** | Unprocessable Entity |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 <a id="apiv2testplansidtestpointsresetpost"></a>
 # **ApiV2TestPlansIdTestPointsResetPost**
 > void ApiV2TestPlansIdTestPointsResetPost (string id, List<Guid> requestBody = null)
@@ -2284,11 +1945,11 @@ catch (ApiException e)
 
 <a id="clone"></a>
 # **Clone**
-> TestPlanModel Clone (string id)
+> TestPlanModel Clone (string id, CloneTestPlanApiModel cloneTestPlanApiModel = null)
 
 Clone TestPlan
 
- Use case  User sets test plan identifier  User runs method execution  System clones test plan  System returns test plan (listed in response example)
+ Use case  User sets test plan identifier  User chooses whether to keep assigned testers  User runs method execution  System clones test plan  System returns test plan (listed in response example)
 
 ### Example
 ```csharp
@@ -2321,11 +1982,12 @@ namespace Example
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new TestPlansApi(httpClient, config, httpClientHandler);
             var id = 3fa85f64-5717-4562-b3fc-2c963f66afa6;  // string | Test plan internal (guid format) or global (int format) identifier
+            var cloneTestPlanApiModel = new CloneTestPlanApiModel(); // CloneTestPlanApiModel | Clone options. An empty body keeps the previous behavior — testers of the copy are reset (optional) 
 
             try
             {
                 // Clone TestPlan
-                TestPlanModel result = apiInstance.Clone(id);
+                TestPlanModel result = apiInstance.Clone(id, cloneTestPlanApiModel);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -2346,7 +2008,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Clone TestPlan
-    ApiResponse<TestPlanModel> response = apiInstance.CloneWithHttpInfo(id);
+    ApiResponse<TestPlanModel> response = apiInstance.CloneWithHttpInfo(id, cloneTestPlanApiModel);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -2364,6 +2026,7 @@ catch (ApiException e)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **id** | **string** | Test plan internal (guid format) or global (int format) identifier |  |
+| **cloneTestPlanApiModel** | [**CloneTestPlanApiModel**](CloneTestPlanApiModel.md) | Clone options. An empty body keeps the previous behavior — testers of the copy are reset | [optional]  |
 
 ### Return type
 
@@ -2375,7 +2038,7 @@ catch (ApiException e)
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 
