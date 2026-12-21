@@ -40,15 +40,27 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WebhookResponse" /> class.
         /// </summary>
-        /// <param name="uri">uri.</param>
+        /// <param name="uri">uri (required).</param>
         /// <param name="statusCode">statusCode (required).</param>
-        /// <param name="requestBody">requestBody.</param>
+        /// <param name="requestBody">requestBody (required).</param>
         /// <param name="requestMeta">requestMeta (required).</param>
         /// <param name="responseBody">responseBody (required).</param>
         /// <param name="responseMeta">responseMeta (required).</param>
         public WebhookResponse(string uri = default, int statusCode = default, string requestBody = default, string requestMeta = default, string responseBody = default, string responseMeta = default)
         {
+            // to ensure "uri" is required (not null)
+            if (uri == null)
+            {
+                throw new ArgumentNullException("uri is a required property for WebhookResponse and cannot be null");
+            }
+            this.Uri = uri;
             this.StatusCode = statusCode;
+            // to ensure "requestBody" is required (not null)
+            if (requestBody == null)
+            {
+                throw new ArgumentNullException("requestBody is a required property for WebhookResponse and cannot be null");
+            }
+            this.RequestBody = requestBody;
             // to ensure "requestMeta" is required (not null)
             if (requestMeta == null)
             {
@@ -67,14 +79,12 @@ namespace TestIT.ApiClient.Model
                 throw new ArgumentNullException("responseMeta is a required property for WebhookResponse and cannot be null");
             }
             this.ResponseMeta = responseMeta;
-            this.Uri = uri;
-            this.RequestBody = requestBody;
         }
 
         /// <summary>
         /// Gets or Sets Uri
         /// </summary>
-        [DataMember(Name = "uri", EmitDefaultValue = true)]
+        [DataMember(Name = "uri", IsRequired = true, EmitDefaultValue = true)]
         public string Uri { get; set; }
 
         /// <summary>
@@ -86,7 +96,7 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets RequestBody
         /// </summary>
-        [DataMember(Name = "requestBody", EmitDefaultValue = true)]
+        [DataMember(Name = "requestBody", IsRequired = true, EmitDefaultValue = true)]
         public string RequestBody { get; set; }
 
         /// <summary>

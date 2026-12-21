@@ -50,6 +50,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="title">Name of the autotest in autotest&#39;s card.</param>
         /// <param name="description">Description of the autotest in autotest&#39;s card.</param>
         /// <param name="isFlaky">Indicates if the autotest is marked as flaky.</param>
+        /// <param name="layer">Layer of the autotest. Assigns layer by rules if omitted..</param>
         /// <param name="resetLayer">Indicates if the autotest layer should be reset..</param>
         /// <param name="steps">Collection of the autotest steps.</param>
         /// <param name="setup">Collection of the autotest setup steps.</param>
@@ -59,7 +60,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="labels">Collection of the autotest labels.</param>
         /// <param name="links">Collection of the autotest links.</param>
         /// <param name="tags">Collection of the autotest tags.</param>
-        public AutoTestUpdateApiModel(Guid? id = default, Guid projectId = default, string externalId = default, string externalKey = default, string name = default, string varNamespace = default, string classname = default, string title = default, string description = default, bool? isFlaky = default, bool? resetLayer = default, List<AutoTestStepApiModel> steps = default, List<AutoTestStepApiModel> setup = default, List<AutoTestStepApiModel> teardown = default, List<Guid> workItemIds = default, List<Guid> workItemIdsForLinkWithAutoTest = default, List<LabelApiModel> labels = default, List<LinkUpdateApiModel> links = default, List<string> tags = default)
+        public AutoTestUpdateApiModel(Guid? id = default, Guid projectId = default, string externalId = default, string externalKey = default, string name = default, string varNamespace = default, string classname = default, string title = default, string description = default, bool? isFlaky = default, LayerApiModel layer = default, bool? resetLayer = default, List<AutoTestStepApiModel> steps = default, List<AutoTestStepApiModel> setup = default, List<AutoTestStepApiModel> teardown = default, List<Guid> workItemIds = default, List<Guid> workItemIdsForLinkWithAutoTest = default, List<LabelApiModel> labels = default, List<LinkUpdateApiModel> links = default, List<string> tags = default)
         {
             this.ProjectId = projectId;
             // to ensure "externalId" is required (not null)
@@ -81,6 +82,7 @@ namespace TestIT.ApiClient.Model
             this.Title = title;
             this.Description = description;
             this.IsFlaky = isFlaky;
+            this.Layer = layer;
             this.ResetLayer = resetLayer;
             this.Steps = steps;
             this.Setup = setup;
@@ -161,6 +163,13 @@ namespace TestIT.ApiClient.Model
         /// <value>Indicates if the autotest is marked as flaky</value>
         [DataMember(Name = "isFlaky", EmitDefaultValue = true)]
         public bool? IsFlaky { get; set; }
+
+        /// <summary>
+        /// Layer of the autotest. Assigns layer by rules if omitted.
+        /// </summary>
+        /// <value>Layer of the autotest. Assigns layer by rules if omitted.</value>
+        [DataMember(Name = "layer", EmitDefaultValue = true)]
+        public LayerApiModel Layer { get; set; }
 
         /// <summary>
         /// Indicates if the autotest layer should be reset.
@@ -244,6 +253,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Title: ").Append(Title).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");
             sb.Append("  IsFlaky: ").Append(IsFlaky).Append("\n");
+            sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  ResetLayer: ").Append(ResetLayer).Append("\n");
             sb.Append("  Steps: ").Append(Steps).Append("\n");
             sb.Append("  Setup: ").Append(Setup).Append("\n");

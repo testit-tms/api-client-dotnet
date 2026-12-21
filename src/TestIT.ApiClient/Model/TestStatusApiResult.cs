@@ -34,9 +34,9 @@ namespace TestIT.ApiClient.Model
     {
 
         /// <summary>
-        /// Collection of possible status types
+        /// Type of the test status.
         /// </summary>
-        /// <value>Collection of possible status types</value>
+        /// <value>Type of the test status.</value>
         [DataMember(Name = "type", IsRequired = true, EmitDefaultValue = true)]
         public TestStatusApiType Type { get; set; }
         /// <summary>
@@ -47,12 +47,12 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TestStatusApiResult" /> class.
         /// </summary>
-        /// <param name="id">id (required).</param>
-        /// <param name="name">name (required).</param>
-        /// <param name="type">Collection of possible status types (required).</param>
-        /// <param name="isSystem">isSystem (required).</param>
-        /// <param name="code">code (required).</param>
-        /// <param name="description">description.</param>
+        /// <param name="id">Identifier of the test status. (required).</param>
+        /// <param name="name">Name of the test status. (required).</param>
+        /// <param name="type">Type of the test status. (required).</param>
+        /// <param name="isSystem">Indicates whether the test status is a system one. (required).</param>
+        /// <param name="code">Code of the test status. (required).</param>
+        /// <param name="description">Description of the test status..</param>
         public TestStatusApiResult(Guid id = default, string name = default, TestStatusApiType type = default, bool isSystem = default, string code = default, string description = default)
         {
             this.Id = id;
@@ -74,32 +74,37 @@ namespace TestIT.ApiClient.Model
         }
 
         /// <summary>
-        /// Gets or Sets Id
+        /// Identifier of the test status.
         /// </summary>
+        /// <value>Identifier of the test status.</value>
         [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
         public Guid Id { get; set; }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// Name of the test status.
         /// </summary>
+        /// <value>Name of the test status.</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
         /// <summary>
-        /// Gets or Sets IsSystem
+        /// Indicates whether the test status is a system one.
         /// </summary>
+        /// <value>Indicates whether the test status is a system one.</value>
         [DataMember(Name = "isSystem", IsRequired = true, EmitDefaultValue = true)]
         public bool IsSystem { get; set; }
 
         /// <summary>
-        /// Gets or Sets Code
+        /// Code of the test status.
         /// </summary>
+        /// <value>Code of the test status.</value>
         [DataMember(Name = "code", IsRequired = true, EmitDefaultValue = true)]
         public string Code { get; set; }
 
         /// <summary>
-        /// Gets or Sets Description
+        /// Description of the test status.
         /// </summary>
+        /// <value>Description of the test status.</value>
         [DataMember(Name = "description", EmitDefaultValue = true)]
         public string Description { get; set; }
 

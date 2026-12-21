@@ -150,7 +150,25 @@ namespace TestIT.ApiClient.Model
         /// Enum ImportAutoTestsReport for value: ImportAutoTestsReport
         /// </summary>
         [EnumMember(Value = "ImportAutoTestsReport")]
-        ImportAutoTestsReport = 20
+        ImportAutoTestsReport = 20,
+
+        /// <summary>
+        /// Enum AnalyzeAutoTestLayers for value: AnalyzeAutoTestLayers
+        /// </summary>
+        [EnumMember(Value = "AnalyzeAutoTestLayers")]
+        AnalyzeAutoTestLayers = 21,
+
+        /// <summary>
+        /// Enum ActualizeWorkItemIterations for value: ActualizeWorkItemIterations
+        /// </summary>
+        [EnumMember(Value = "ActualizeWorkItemIterations")]
+        ActualizeWorkItemIterations = 22,
+
+        /// <summary>
+        /// Enum ActualizeWorkItemParameters for value: ActualizeWorkItemParameters
+        /// </summary>
+        [EnumMember(Value = "ActualizeWorkItemParameters")]
+        ActualizeWorkItemParameters = 23
     }
 
 }

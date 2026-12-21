@@ -35,18 +35,33 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CustomAttributeChangeModel" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected CustomAttributeChangeModel() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomAttributeChangeModel" /> class.
+        /// </summary>
         /// <param name="type">type.</param>
         /// <param name="oldAttributeName">oldAttributeName.</param>
         /// <param name="newAttributeName">newAttributeName.</param>
-        /// <param name="oldValue">oldValue.</param>
-        /// <param name="newValue">newValue.</param>
+        /// <param name="oldValue">oldValue (required).</param>
+        /// <param name="newValue">newValue (required).</param>
         public CustomAttributeChangeModel(string type = default, string oldAttributeName = default, string newAttributeName = default, Object oldValue = default, Object newValue = default)
         {
+            // to ensure "oldValue" is required (not null)
+            if (oldValue == null)
+            {
+                throw new ArgumentNullException("oldValue is a required property for CustomAttributeChangeModel and cannot be null");
+            }
+            this.OldValue = oldValue;
+            // to ensure "newValue" is required (not null)
+            if (newValue == null)
+            {
+                throw new ArgumentNullException("newValue is a required property for CustomAttributeChangeModel and cannot be null");
+            }
+            this.NewValue = newValue;
             this.Type = type;
             this.OldAttributeName = oldAttributeName;
             this.NewAttributeName = newAttributeName;
-            this.OldValue = oldValue;
-            this.NewValue = newValue;
         }
 
         /// <summary>
@@ -70,13 +85,13 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets OldValue
         /// </summary>
-        [DataMember(Name = "oldValue", EmitDefaultValue = true)]
+        [DataMember(Name = "oldValue", IsRequired = true, EmitDefaultValue = true)]
         public Object OldValue { get; set; }
 
         /// <summary>
         /// Gets or Sets NewValue
         /// </summary>
-        [DataMember(Name = "newValue", EmitDefaultValue = true)]
+        [DataMember(Name = "newValue", IsRequired = true, EmitDefaultValue = true)]
         public Object NewValue { get; set; }
 
         /// <summary>

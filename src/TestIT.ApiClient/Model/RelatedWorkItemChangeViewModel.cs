@@ -27,48 +27,51 @@ using OpenAPIDateConverter = TestIT.ApiClient.Client.OpenAPIDateConverter;
 namespace TestIT.ApiClient.Model
 {
     /// <summary>
-    /// PreviewsIssueLinkApiModel
+    /// RelatedWorkItemChangeViewModel
     /// </summary>
-    [DataContract(Name = "PreviewsIssueLinkApiModel")]
-    public partial class PreviewsIssueLinkApiModel : IValidatableObject
+    [DataContract(Name = "RelatedWorkItemChangeViewModel")]
+    public partial class RelatedWorkItemChangeViewModel : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PreviewsIssueLinkApiModel" /> class.
+        /// Initializes a new instance of the <see cref="RelatedWorkItemChangeViewModel" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected PreviewsIssueLinkApiModel() { }
+        protected RelatedWorkItemChangeViewModel() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="PreviewsIssueLinkApiModel" /> class.
+        /// Initializes a new instance of the <see cref="RelatedWorkItemChangeViewModel" /> class.
         /// </summary>
-        /// <param name="title">title (required).</param>
-        /// <param name="url">url (required).</param>
-        public PreviewsIssueLinkApiModel(string title = default, string url = default)
+        /// <param name="globalId">globalId (required).</param>
+        /// <param name="name">name (required).</param>
+        /// <param name="externalId">externalId.</param>
+        public RelatedWorkItemChangeViewModel(long globalId = default, string name = default, string externalId = default)
         {
-            // to ensure "title" is required (not null)
-            if (title == null)
+            this.GlobalId = globalId;
+            // to ensure "name" is required (not null)
+            if (name == null)
             {
-                throw new ArgumentNullException("title is a required property for PreviewsIssueLinkApiModel and cannot be null");
+                throw new ArgumentNullException("name is a required property for RelatedWorkItemChangeViewModel and cannot be null");
             }
-            this.Title = title;
-            // to ensure "url" is required (not null)
-            if (url == null)
-            {
-                throw new ArgumentNullException("url is a required property for PreviewsIssueLinkApiModel and cannot be null");
-            }
-            this.Url = url;
+            this.Name = name;
+            this.ExternalId = externalId;
         }
 
         /// <summary>
-        /// Gets or Sets Title
+        /// Gets or Sets GlobalId
         /// </summary>
-        [DataMember(Name = "title", IsRequired = true, EmitDefaultValue = true)]
-        public string Title { get; set; }
+        [DataMember(Name = "globalId", IsRequired = true, EmitDefaultValue = true)]
+        public long GlobalId { get; set; }
 
         /// <summary>
-        /// Gets or Sets Url
+        /// Gets or Sets Name
         /// </summary>
-        [DataMember(Name = "url", IsRequired = true, EmitDefaultValue = true)]
-        public string Url { get; set; }
+        [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExternalId
+        /// </summary>
+        [DataMember(Name = "externalId", EmitDefaultValue = true)]
+        public string ExternalId { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -77,9 +80,10 @@ namespace TestIT.ApiClient.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class PreviewsIssueLinkApiModel {\n");
-            sb.Append("  Title: ").Append(Title).Append("\n");
-            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("class RelatedWorkItemChangeViewModel {\n");
+            sb.Append("  GlobalId: ").Append(GlobalId).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  ExternalId: ").Append(ExternalId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -100,18 +104,6 @@ namespace TestIT.ApiClient.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // Title (string) minLength
-            if (this.Title != null && this.Title.Length < 1)
-            {
-                yield return new ValidationResult("Invalid value for Title, length must be greater than 1.", new [] { "Title" });
-            }
-
-            // Url (string) minLength
-            if (this.Url != null && this.Url.Length < 1)
-            {
-                yield return new ValidationResult("Invalid value for Url, length must be greater than 1.", new [] { "Url" });
-            }
-
             yield break;
         }
     }

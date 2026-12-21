@@ -40,11 +40,17 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WorkItemGroupModel" /> class.
         /// </summary>
-        /// <param name="key">key.</param>
+        /// <param name="key">key (required).</param>
         /// <param name="size">size (required).</param>
         /// <param name="workItems">workItems (required).</param>
         public WorkItemGroupModel(Object key = default, int size = default, List<WorkItemShortModel> workItems = default)
         {
+            // to ensure "key" is required (not null)
+            if (key == null)
+            {
+                throw new ArgumentNullException("key is a required property for WorkItemGroupModel and cannot be null");
+            }
+            this.Key = key;
             this.Size = size;
             // to ensure "workItems" is required (not null)
             if (workItems == null)
@@ -52,13 +58,12 @@ namespace TestIT.ApiClient.Model
                 throw new ArgumentNullException("workItems is a required property for WorkItemGroupModel and cannot be null");
             }
             this.WorkItems = workItems;
-            this.Key = key;
         }
 
         /// <summary>
         /// Gets or Sets Key
         /// </summary>
-        [DataMember(Name = "key", EmitDefaultValue = true)]
+        [DataMember(Name = "key", IsRequired = true, EmitDefaultValue = true)]
         public Object Key { get; set; }
 
         /// <summary>

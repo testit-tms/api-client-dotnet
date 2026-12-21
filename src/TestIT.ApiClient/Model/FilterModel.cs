@@ -46,7 +46,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="modifiedById">modifiedById.</param>
         /// <param name="data">data.</param>
         /// <param name="projectId">projectId (required).</param>
-        /// <param name="fieldsToShow">fieldsToShow.</param>
+        /// <param name="fieldsToShow">fieldsToShow (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="id">Unique ID of the entity (required).</param>
         /// <param name="isDeleted">Indicates if the entity is deleted (required).</param>
@@ -55,6 +55,12 @@ namespace TestIT.ApiClient.Model
             this.CreatedDate = createdDate;
             this.CreatedById = createdById;
             this.ProjectId = projectId;
+            // to ensure "fieldsToShow" is required (not null)
+            if (fieldsToShow == null)
+            {
+                throw new ArgumentNullException("fieldsToShow is a required property for FilterModel and cannot be null");
+            }
+            this.FieldsToShow = fieldsToShow;
             // to ensure "name" is required (not null)
             if (name == null)
             {
@@ -66,7 +72,6 @@ namespace TestIT.ApiClient.Model
             this.ModifiedDate = modifiedDate;
             this.ModifiedById = modifiedById;
             this.Data = data;
-            this.FieldsToShow = fieldsToShow;
         }
 
         /// <summary>
@@ -108,7 +113,7 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets FieldsToShow
         /// </summary>
-        [DataMember(Name = "fieldsToShow", EmitDefaultValue = true)]
+        [DataMember(Name = "fieldsToShow", IsRequired = true, EmitDefaultValue = true)]
         public Object FieldsToShow { get; set; }
 
         /// <summary>

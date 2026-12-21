@@ -27,31 +27,31 @@ using OpenAPIDateConverter = TestIT.ApiClient.Client.OpenAPIDateConverter;
 namespace TestIT.ApiClient.Model
 {
     /// <summary>
-    /// AutoTestCaseApiModel
+    /// CloneTestPlanApiModel
     /// </summary>
-    [DataContract(Name = "AutoTestCaseApiModel")]
-    public partial class AutoTestCaseApiModel : IValidatableObject
+    [DataContract(Name = "CloneTestPlanApiModel")]
+    public partial class CloneTestPlanApiModel : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="AutoTestCaseApiModel" /> class.
+        /// Initializes a new instance of the <see cref="CloneTestPlanApiModel" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected AutoTestCaseApiModel() { }
+        protected CloneTestPlanApiModel() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="AutoTestCaseApiModel" /> class.
+        /// Initializes a new instance of the <see cref="CloneTestPlanApiModel" /> class.
         /// </summary>
-        /// <param name="id">Unique identifier of the automated test case (required).</param>
-        public AutoTestCaseApiModel(Guid id = default)
+        /// <param name="keepTesters">Transfer testers of the source test plan test points to the copy. Inactive users (deleted or blocked) are not transferred. Defaults to false — testers are reset (required).</param>
+        public CloneTestPlanApiModel(bool keepTesters = default)
         {
-            this.Id = id;
+            this.KeepTesters = keepTesters;
         }
 
         /// <summary>
-        /// Unique identifier of the automated test case
+        /// Transfer testers of the source test plan test points to the copy. Inactive users (deleted or blocked) are not transferred. Defaults to false — testers are reset
         /// </summary>
-        /// <value>Unique identifier of the automated test case</value>
-        [DataMember(Name = "id", IsRequired = true, EmitDefaultValue = true)]
-        public Guid Id { get; set; }
+        /// <value>Transfer testers of the source test plan test points to the copy. Inactive users (deleted or blocked) are not transferred. Defaults to false — testers are reset</value>
+        [DataMember(Name = "keepTesters", IsRequired = true, EmitDefaultValue = true)]
+        public bool KeepTesters { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -60,8 +60,8 @@ namespace TestIT.ApiClient.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class AutoTestCaseApiModel {\n");
-            sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("class CloneTestPlanApiModel {\n");
+            sb.Append("  KeepTesters: ").Append(KeepTesters).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

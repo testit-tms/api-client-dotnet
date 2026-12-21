@@ -71,6 +71,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="entityTypeName">entityTypeName (required).</param>
         /// <param name="isAutomated">isAutomated (required).</param>
         /// <param name="autoTests">autoTests.</param>
+        /// <param name="relatedWorkItems">relatedWorkItems.</param>
         /// <param name="attachments">attachments.</param>
         /// <param name="sectionPreconditionSteps">sectionPreconditionSteps.</param>
         /// <param name="sectionPostconditionSteps">sectionPostconditionSteps.</param>
@@ -83,6 +84,9 @@ namespace TestIT.ApiClient.Model
         /// <param name="createdById">createdById (required).</param>
         /// <param name="modifiedById">modifiedById.</param>
         /// <param name="globalId">globalId (required).</param>
+        /// <param name="externalId">externalId.</param>
+        /// <param name="varNamespace">varNamespace.</param>
+        /// <param name="mustBeApproved">mustBeApproved.</param>
         /// <param name="id">id (required).</param>
         /// <param name="sectionId">sectionId (required).</param>
         /// <param name="description">description.</param>
@@ -97,7 +101,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="tags">tags (required).</param>
         /// <param name="links">links (required).</param>
         /// <param name="name">name (required).</param>
-        public WorkItemModel(Guid versionId = default, long medianDuration = default, bool isDeleted = default, Guid projectId = default, WorkItemTypeModel entityTypeName = default, bool isAutomated = default, List<AutoTestModel> autoTests = default, List<AttachmentModel> attachments = default, List<StepModel> sectionPreconditionSteps = default, List<StepModel> sectionPostconditionSteps = default, int versionNumber = default, List<IterationModel> iterations = default, List<ExternalIssueModel> externalIssues = default, List<WorkItemParameterKeyModel> parameters = default, DateTime createdDate = default, DateTime? modifiedDate = default, Guid createdById = default, Guid? modifiedById = default, long globalId = default, Guid id = default, Guid sectionId = default, string description = default, WorkItemStates state = default, WorkItemPriorityModel priority = default, WorkItemSourceTypeModel sourceType = default, List<StepModel> steps = default, List<StepModel> preconditionSteps = default, List<StepModel> postconditionSteps = default, long duration = default, Dictionary<string, Object> attributes = default, List<TagModel> tags = default, List<LinkModel> links = default, string name = default)
+        public WorkItemModel(Guid versionId = default, long medianDuration = default, bool isDeleted = default, Guid projectId = default, WorkItemTypeModel entityTypeName = default, bool isAutomated = default, List<AutoTestModel> autoTests = default, List<RelatedTestCaseResult> relatedWorkItems = default, List<AttachmentModel> attachments = default, List<StepModel> sectionPreconditionSteps = default, List<StepModel> sectionPostconditionSteps = default, int versionNumber = default, List<IterationModel> iterations = default, List<ExternalIssueModel> externalIssues = default, List<WorkItemParameterKeyModel> parameters = default, DateTime createdDate = default, DateTime? modifiedDate = default, Guid createdById = default, Guid? modifiedById = default, long globalId = default, string externalId = default, string varNamespace = default, bool? mustBeApproved = default, Guid id = default, Guid sectionId = default, string description = default, WorkItemStates state = default, WorkItemPriorityModel priority = default, WorkItemSourceTypeModel sourceType = default, List<StepModel> steps = default, List<StepModel> preconditionSteps = default, List<StepModel> postconditionSteps = default, long duration = default, Dictionary<string, Object> attributes = default, List<TagModel> tags = default, List<LinkModel> links = default, string name = default)
         {
             this.VersionId = versionId;
             this.MedianDuration = medianDuration;
@@ -170,12 +174,16 @@ namespace TestIT.ApiClient.Model
             }
             this.Name = name;
             this.AutoTests = autoTests;
+            this.RelatedWorkItems = relatedWorkItems;
             this.Attachments = attachments;
             this.SectionPreconditionSteps = sectionPreconditionSteps;
             this.SectionPostconditionSteps = sectionPostconditionSteps;
             this.Iterations = iterations;
             this.ModifiedDate = modifiedDate;
             this.ModifiedById = modifiedById;
+            this.ExternalId = externalId;
+            this.Namespace = varNamespace;
+            this.MustBeApproved = mustBeApproved;
             this.Description = description;
         }
 
@@ -231,6 +239,12 @@ namespace TestIT.ApiClient.Model
         /// </summary>
         [DataMember(Name = "autoTests", EmitDefaultValue = true)]
         public List<AutoTestModel> AutoTests { get; set; }
+
+        /// <summary>
+        /// Gets or Sets RelatedWorkItems
+        /// </summary>
+        [DataMember(Name = "relatedWorkItems", EmitDefaultValue = true)]
+        public List<RelatedTestCaseResult> RelatedWorkItems { get; set; }
 
         /// <summary>
         /// Gets or Sets Attachments
@@ -322,6 +336,27 @@ namespace TestIT.ApiClient.Model
         */
         [DataMember(Name = "globalId", IsRequired = true, EmitDefaultValue = true)]
         public long GlobalId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets ExternalId
+        /// </summary>
+        [DataMember(Name = "externalId", EmitDefaultValue = true)]
+        public string ExternalId { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Namespace
+        /// </summary>
+        [DataMember(Name = "namespace", EmitDefaultValue = true)]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// Gets or Sets MustBeApproved
+        /// </summary>
+        /*
+        <example>true</example>
+        */
+        [DataMember(Name = "mustBeApproved", EmitDefaultValue = true)]
+        public bool? MustBeApproved { get; set; }
 
         /// <summary>
         /// Gets or Sets Id
@@ -419,6 +454,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  EntityTypeName: ").Append(EntityTypeName).Append("\n");
             sb.Append("  IsAutomated: ").Append(IsAutomated).Append("\n");
             sb.Append("  AutoTests: ").Append(AutoTests).Append("\n");
+            sb.Append("  RelatedWorkItems: ").Append(RelatedWorkItems).Append("\n");
             sb.Append("  Attachments: ").Append(Attachments).Append("\n");
             sb.Append("  SectionPreconditionSteps: ").Append(SectionPreconditionSteps).Append("\n");
             sb.Append("  SectionPostconditionSteps: ").Append(SectionPostconditionSteps).Append("\n");
@@ -431,6 +467,9 @@ namespace TestIT.ApiClient.Model
             sb.Append("  CreatedById: ").Append(CreatedById).Append("\n");
             sb.Append("  ModifiedById: ").Append(ModifiedById).Append("\n");
             sb.Append("  GlobalId: ").Append(GlobalId).Append("\n");
+            sb.Append("  ExternalId: ").Append(ExternalId).Append("\n");
+            sb.Append("  Namespace: ").Append(Namespace).Append("\n");
+            sb.Append("  MustBeApproved: ").Append(MustBeApproved).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  SectionId: ").Append(SectionId).Append("\n");
             sb.Append("  Description: ").Append(Description).Append("\n");

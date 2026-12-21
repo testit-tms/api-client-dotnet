@@ -9,15 +9,15 @@ Name | Type | Description | Notes
 **HelpText** | **string** |  | [optional] 
 **Type** | **string** |  | [optional] 
 **ArrayValuesType** | **string** |  | [optional] 
-**DefaultValue** | **Object** |  | [optional] 
+**DefaultValue** | **Object** |  | 
 **IsCustomValueAllowed** | **bool** |  | 
 **AutoCompleteUrl** | **string** |  | [optional] 
 **ControlType** | **string** |  | [optional] 
 **MinLength** | **double?** |  | [optional] 
 **MaxLength** | **double?** |  | [optional] 
 **IsRequired** | **bool?** |  | [optional] 
-**Min** | **Object** |  | [optional] 
-**Max** | **Object** |  | [optional] 
+**Min** | **Object** |  | 
+**Max** | **Object** |  | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

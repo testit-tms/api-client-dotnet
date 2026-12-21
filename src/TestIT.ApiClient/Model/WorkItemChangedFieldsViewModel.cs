@@ -61,7 +61,8 @@ namespace TestIT.ApiClient.Model
         /// <param name="versionNumber">versionNumber (required).</param>
         /// <param name="entityTypeName">entityTypeName (required).</param>
         /// <param name="parentId">parentId (required).</param>
-        public WorkItemChangedFieldsViewModel(StringChangedFieldWithDiffsViewModel name = default, BooleanChangedFieldViewModel isDeleted = default, GuidChangedFieldViewModel projectId = default, BooleanChangedFieldViewModel isAutomated = default, GuidChangedFieldViewModel sectionId = default, StringChangedFieldWithDiffsViewModel description = default, StringChangedFieldViewModel state = default, StringChangedFieldViewModel priority = default, Int32ChangedFieldViewModel duration = default, Dictionary<string, WorkItemChangedAttributeViewModel> attributes = default, WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel steps = default, WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel preconditionSteps = default, WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel postconditionSteps = default, AutoTestChangeViewModelArrayChangedFieldViewModel autoTests = default, AttachmentChangeViewModelArrayChangedFieldViewModel attachments = default, StringArrayChangedFieldViewModel tags = default, WorkItemLinkChangeViewModelArrayChangedFieldViewModel links = default, Int64ChangedFieldViewModel globalId = default, Int32ChangedFieldViewModel versionNumber = default, StringChangedFieldViewModel entityTypeName = default, GuidNullableChangedFieldViewModel parentId = default)
+        /// <param name="relatedWorkItems">relatedWorkItems.</param>
+        public WorkItemChangedFieldsViewModel(StringChangedFieldWithDiffsViewModel name = default, BooleanChangedFieldViewModel isDeleted = default, GuidChangedFieldViewModel projectId = default, BooleanChangedFieldViewModel isAutomated = default, GuidChangedFieldViewModel sectionId = default, StringChangedFieldWithDiffsViewModel description = default, StringChangedFieldViewModel state = default, StringChangedFieldViewModel priority = default, Int32ChangedFieldViewModel duration = default, Dictionary<string, WorkItemChangedAttributeViewModel> attributes = default, WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel steps = default, WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel preconditionSteps = default, WorkItemStepChangeViewModelArrayChangedFieldWithDiffsViewModel postconditionSteps = default, AutoTestChangeViewModelArrayChangedFieldViewModel autoTests = default, AttachmentChangeViewModelArrayChangedFieldViewModel attachments = default, StringArrayChangedFieldViewModel tags = default, WorkItemLinkChangeViewModelArrayChangedFieldViewModel links = default, Int64ChangedFieldViewModel globalId = default, Int32ChangedFieldViewModel versionNumber = default, StringChangedFieldViewModel entityTypeName = default, GuidNullableChangedFieldViewModel parentId = default, RelatedWorkItemChangeViewModelArrayChangedFieldViewModel relatedWorkItems = default)
         {
             // to ensure "isDeleted" is required (not null)
             if (isDeleted == null)
@@ -179,6 +180,7 @@ namespace TestIT.ApiClient.Model
             this.ParentId = parentId;
             this.Name = name;
             this.Description = description;
+            this.RelatedWorkItems = relatedWorkItems;
         }
 
         /// <summary>
@@ -308,6 +310,12 @@ namespace TestIT.ApiClient.Model
         public GuidNullableChangedFieldViewModel ParentId { get; set; }
 
         /// <summary>
+        /// Gets or Sets RelatedWorkItems
+        /// </summary>
+        [DataMember(Name = "relatedWorkItems", EmitDefaultValue = true)]
+        public RelatedWorkItemChangeViewModelArrayChangedFieldViewModel RelatedWorkItems { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -336,6 +344,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  VersionNumber: ").Append(VersionNumber).Append("\n");
             sb.Append("  EntityTypeName: ").Append(EntityTypeName).Append("\n");
             sb.Append("  ParentId: ").Append(ParentId).Append("\n");
+            sb.Append("  RelatedWorkItems: ").Append(RelatedWorkItems).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

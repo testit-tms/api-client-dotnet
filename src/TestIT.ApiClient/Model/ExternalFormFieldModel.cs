@@ -45,31 +45,46 @@ namespace TestIT.ApiClient.Model
         /// <param name="helpText">helpText.</param>
         /// <param name="type">type.</param>
         /// <param name="arrayValuesType">arrayValuesType.</param>
-        /// <param name="defaultValue">defaultValue.</param>
+        /// <param name="defaultValue">defaultValue (required).</param>
         /// <param name="isCustomValueAllowed">isCustomValueAllowed (required).</param>
         /// <param name="autoCompleteUrl">autoCompleteUrl.</param>
         /// <param name="controlType">controlType.</param>
         /// <param name="minLength">minLength.</param>
         /// <param name="maxLength">maxLength.</param>
         /// <param name="isRequired">isRequired.</param>
-        /// <param name="min">min.</param>
-        /// <param name="max">max.</param>
+        /// <param name="min">min (required).</param>
+        /// <param name="max">max (required).</param>
         public ExternalFormFieldModel(string fieldId = default, string fieldName = default, string helpText = default, string type = default, string arrayValuesType = default, Object defaultValue = default, bool isCustomValueAllowed = default, string autoCompleteUrl = default, string controlType = default, double? minLength = default, double? maxLength = default, bool? isRequired = default, Object min = default, Object max = default)
         {
+            // to ensure "defaultValue" is required (not null)
+            if (defaultValue == null)
+            {
+                throw new ArgumentNullException("defaultValue is a required property for ExternalFormFieldModel and cannot be null");
+            }
+            this.DefaultValue = defaultValue;
             this.IsCustomValueAllowed = isCustomValueAllowed;
+            // to ensure "min" is required (not null)
+            if (min == null)
+            {
+                throw new ArgumentNullException("min is a required property for ExternalFormFieldModel and cannot be null");
+            }
+            this.Min = min;
+            // to ensure "max" is required (not null)
+            if (max == null)
+            {
+                throw new ArgumentNullException("max is a required property for ExternalFormFieldModel and cannot be null");
+            }
+            this.Max = max;
             this.FieldId = fieldId;
             this.FieldName = fieldName;
             this.HelpText = helpText;
             this.Type = type;
             this.ArrayValuesType = arrayValuesType;
-            this.DefaultValue = defaultValue;
             this.AutoCompleteUrl = autoCompleteUrl;
             this.ControlType = controlType;
             this.MinLength = minLength;
             this.MaxLength = maxLength;
             this.IsRequired = isRequired;
-            this.Min = min;
-            this.Max = max;
         }
 
         /// <summary>
@@ -105,7 +120,7 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets DefaultValue
         /// </summary>
-        [DataMember(Name = "defaultValue", EmitDefaultValue = true)]
+        [DataMember(Name = "defaultValue", IsRequired = true, EmitDefaultValue = true)]
         public Object DefaultValue { get; set; }
 
         /// <summary>
@@ -147,13 +162,13 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Gets or Sets Min
         /// </summary>
-        [DataMember(Name = "min", EmitDefaultValue = true)]
+        [DataMember(Name = "min", IsRequired = true, EmitDefaultValue = true)]
         public Object Min { get; set; }
 
         /// <summary>
         /// Gets or Sets Max
         /// </summary>
-        [DataMember(Name = "max", EmitDefaultValue = true)]
+        [DataMember(Name = "max", IsRequired = true, EmitDefaultValue = true)]
         public Object Max { get; set; }
 
         /// <summary>

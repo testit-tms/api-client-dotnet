@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Id** | **Guid** |  | 
 **SharedStepId** | **Guid?** |  | [optional] 
 **ParameterKeyId** | **Guid** |  | 
+**IsDeleted** | **bool** | Indicates that the parameter option is deleted | 
 **Value** | **string** | Value of the parameter | 
 **Name** | **string** | Key of the parameter | 
 **ProjectIds** | **List&lt;Guid&gt;** |  | 

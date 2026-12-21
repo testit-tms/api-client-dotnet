@@ -238,7 +238,7 @@ void (empty response body)
 
 <a id="apiv2parametersgroupsget"></a>
 # **ApiV2ParametersGroupsGet**
-> List&lt;ParameterGroupApiResult&gt; ApiV2ParametersGroupsGet (List<Guid> parameterKeyIds = null, string name = null, bool? isDeleted = null, List<Guid?> projectIds = null, int? skip = null, int? take = null, string orderBy = null, string searchField = null, string searchValue = null)
+> List&lt;ParameterGroupApiResult&gt; ApiV2ParametersGroupsGet (List<Guid> workItemParameterIds = null, string name = null, bool? isDeleted = null, List<Guid?> projectIds = null, int? skip = null, int? take = null, string orderBy = null, string searchField = null, string searchValue = null)
 
 Get parameters as group
 
@@ -274,7 +274,7 @@ namespace Example
             HttpClient httpClient = new HttpClient();
             HttpClientHandler httpClientHandler = new HttpClientHandler();
             var apiInstance = new ParametersApi(httpClient, config, httpClientHandler);
-            var parameterKeyIds = new List<Guid>(); // List<Guid> |  (optional) 
+            var workItemParameterIds = new List<Guid>(); // List<Guid> |  (optional) 
             var name = "name_example";  // string |  (optional) 
             var isDeleted = true;  // bool? |  (optional) 
             var projectIds = new List<Guid?>(); // List<Guid?> |  (optional) 
@@ -287,7 +287,7 @@ namespace Example
             try
             {
                 // Get parameters as group
-                List<ParameterGroupApiResult> result = apiInstance.ApiV2ParametersGroupsGet(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
+                List<ParameterGroupApiResult> result = apiInstance.ApiV2ParametersGroupsGet(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
                 Debug.WriteLine(result);
             }
             catch (ApiException  e)
@@ -308,7 +308,7 @@ This returns an ApiResponse object which contains the response data, status code
 try
 {
     // Get parameters as group
-    ApiResponse<List<ParameterGroupApiResult>> response = apiInstance.ApiV2ParametersGroupsGetWithHttpInfo(parameterKeyIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
+    ApiResponse<List<ParameterGroupApiResult>> response = apiInstance.ApiV2ParametersGroupsGetWithHttpInfo(workItemParameterIds, name, isDeleted, projectIds, skip, take, orderBy, searchField, searchValue);
     Debug.Write("Status Code: " + response.StatusCode);
     Debug.Write("Response Headers: " + response.Headers);
     Debug.Write("Response Body: " + response.Data);
@@ -325,7 +325,7 @@ catch (ApiException e)
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **parameterKeyIds** | [**List&lt;Guid&gt;**](Guid.md) |  | [optional]  |
+| **workItemParameterIds** | [**List&lt;Guid&gt;**](Guid.md) |  | [optional]  |
 | **name** | **string** |  | [optional]  |
 | **isDeleted** | **bool?** |  | [optional]  |
 | **projectIds** | [**List&lt;Guid?&gt;**](Guid?.md) |  | [optional]  |

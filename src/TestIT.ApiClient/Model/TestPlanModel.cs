@@ -59,6 +59,8 @@ namespace TestIT.ApiClient.Model
         /// <param name="id">id (required).</param>
         /// <param name="lockedById">lockedById.</param>
         /// <param name="tags">tags.</param>
+        /// <param name="url">url.</param>
+        /// <param name="bindDefectsToExternalIssueEnabled">Null does not change the setting, false disables the linking.</param>
         /// <param name="name">name (required).</param>
         /// <param name="startDate">Used for analytics.</param>
         /// <param name="endDate">Used for analytics.</param>
@@ -68,7 +70,7 @@ namespace TestIT.ApiClient.Model
         /// <param name="productName">productName.</param>
         /// <param name="hasAutomaticDurationTimer">hasAutomaticDurationTimer.</param>
         /// <param name="attributes">attributes (required).</param>
-        public TestPlanModel(TestPlanStatusModel status = default, DateTime? startedOn = default, DateTime? completedOn = default, DateTime? createdDate = default, DateTime? modifiedDate = default, Guid createdById = default, Guid? modifiedById = default, long globalId = default, bool isDeleted = default, DateTime? lockedDate = default, Guid id = default, Guid? lockedById = default, List<TagModel> tags = default, string name = default, DateTime? startDate = default, DateTime? endDate = default, string description = default, string build = default, Guid projectId = default, string productName = default, bool? hasAutomaticDurationTimer = default, Dictionary<string, Object> attributes = default)
+        public TestPlanModel(TestPlanStatusModel status = default, DateTime? startedOn = default, DateTime? completedOn = default, DateTime? createdDate = default, DateTime? modifiedDate = default, Guid createdById = default, Guid? modifiedById = default, long globalId = default, bool isDeleted = default, DateTime? lockedDate = default, Guid id = default, Guid? lockedById = default, List<TagModel> tags = default, string url = default, bool? bindDefectsToExternalIssueEnabled = default, string name = default, DateTime? startDate = default, DateTime? endDate = default, string description = default, string build = default, Guid projectId = default, string productName = default, bool? hasAutomaticDurationTimer = default, Dictionary<string, Object> attributes = default)
         {
             this.Status = status;
             this.CreatedById = createdById;
@@ -96,6 +98,8 @@ namespace TestIT.ApiClient.Model
             this.LockedDate = lockedDate;
             this.LockedById = lockedById;
             this.Tags = tags;
+            this.Url = url;
+            this.BindDefectsToExternalIssueEnabled = bindDefectsToExternalIssueEnabled;
             this.StartDate = startDate;
             this.EndDate = endDate;
             this.Description = description;
@@ -210,6 +214,25 @@ namespace TestIT.ApiClient.Model
         public List<TagModel> Tags { get; set; }
 
         /// <summary>
+        /// Gets or Sets Url
+        /// </summary>
+        /*
+        <example>https://tracker.mycompany.com/TEST/PROJECT-1</example>
+        */
+        [DataMember(Name = "url", EmitDefaultValue = true)]
+        public string Url { get; set; }
+
+        /// <summary>
+        /// Null does not change the setting, false disables the linking
+        /// </summary>
+        /// <value>Null does not change the setting, false disables the linking</value>
+        /*
+        <example>true</example>
+        */
+        [DataMember(Name = "bindDefectsToExternalIssueEnabled", EmitDefaultValue = true)]
+        public bool? BindDefectsToExternalIssueEnabled { get; set; }
+
+        /// <summary>
         /// Gets or Sets Name
         /// </summary>
         /*
@@ -310,6 +333,8 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  LockedById: ").Append(LockedById).Append("\n");
             sb.Append("  Tags: ").Append(Tags).Append("\n");
+            sb.Append("  Url: ").Append(Url).Append("\n");
+            sb.Append("  BindDefectsToExternalIssueEnabled: ").Append(BindDefectsToExternalIssueEnabled).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  StartDate: ").Append(StartDate).Append("\n");
             sb.Append("  EndDate: ").Append(EndDate).Append("\n");
@@ -339,6 +364,18 @@ namespace TestIT.ApiClient.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Url (string) maxLength
+            if (this.Url != null && this.Url.Length > 2000)
+            {
+                yield return new ValidationResult("Invalid value for Url, length must be less than 2000.", new [] { "Url" });
+            }
+
+            // Url (string) minLength
+            if (this.Url != null && this.Url.Length < 0)
+            {
+                yield return new ValidationResult("Invalid value for Url, length must be greater than 0.", new [] { "Url" });
+            }
+
             // Name (string) maxLength
             if (this.Name != null && this.Name.Length > 450)
             {

@@ -1,10 +1,12 @@
-# TestIT.ApiClient.Model.AssignAutoTestCaseIdApiModel
+# TestIT.ApiClient.Model.RelatedWorkItemChangeViewModel
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | **Guid** | Unique ID of the automated test case | 
+**GlobalId** | **long** |  | 
+**Name** | **string** |  | 
+**ExternalId** | **string** |  | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

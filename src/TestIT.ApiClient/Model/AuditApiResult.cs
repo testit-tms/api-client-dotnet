@@ -40,9 +40,9 @@ namespace TestIT.ApiClient.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AuditApiResult" /> class.
         /// </summary>
-        /// <param name="userId">userId (required).</param>
-        /// <param name="userName">userName.</param>
-        /// <param name="dateTime">dateTime (required).</param>
+        /// <param name="userId">Identifier of the user. (required).</param>
+        /// <param name="userName">Name of the user. Absent when the user is not found..</param>
+        /// <param name="dateTime">Date and time of the audit entry. (required).</param>
         public AuditApiResult(Guid userId = default, string userName = default, DateTime dateTime = default)
         {
             this.UserId = userId;
@@ -51,20 +51,23 @@ namespace TestIT.ApiClient.Model
         }
 
         /// <summary>
-        /// Gets or Sets UserId
+        /// Identifier of the user.
         /// </summary>
+        /// <value>Identifier of the user.</value>
         [DataMember(Name = "userId", IsRequired = true, EmitDefaultValue = true)]
         public Guid UserId { get; set; }
 
         /// <summary>
-        /// Gets or Sets UserName
+        /// Name of the user. Absent when the user is not found.
         /// </summary>
+        /// <value>Name of the user. Absent when the user is not found.</value>
         [DataMember(Name = "userName", EmitDefaultValue = true)]
         public string UserName { get; set; }
 
         /// <summary>
-        /// Gets or Sets DateTime
+        /// Date and time of the audit entry.
         /// </summary>
+        /// <value>Date and time of the audit entry.</value>
         [DataMember(Name = "dateTime", IsRequired = true, EmitDefaultValue = true)]
         public DateTime DateTime { get; set; }
 

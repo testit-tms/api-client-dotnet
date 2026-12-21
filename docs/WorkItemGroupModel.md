@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | **Object** |  | [optional] 
+**Key** | **Object** |  | 
 **Size** | **int** |  | 
 **WorkItems** | [**List&lt;WorkItemShortModel&gt;**](WorkItemShortModel.md) |  | 
 
