@@ -35,6 +35,8 @@ Name | Type | Description | Notes
 **Layers** | **List&lt;string&gt;** | Specifies auto test case layers to search for | [optional] 
 **LayerSources** | [**List&lt;LayerSource&gt;**](LayerSource.md) | Specifies list of auto test case layer sources to search for | [optional] 
 **ExternalId** | **string** | External identifier of the work item | [optional] 
+**ParameterNames** | **List&lt;string&gt;** | Collection of work item parameter names to search for | [optional] 
+**InquiryFilter** | [**IFilter**](IFilter.md) | Inquiry filter over work item | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

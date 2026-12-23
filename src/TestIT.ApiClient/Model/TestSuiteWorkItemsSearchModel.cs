@@ -66,7 +66,9 @@ namespace TestIT.ApiClient.Model
         /// <param name="links">Specifies a work item filter by its links.</param>
         /// <param name="externalMetadata">Specifies work item filter by its external metadata.</param>
         /// <param name="externalId">External identifier of the work item.</param>
-        public TestSuiteWorkItemsSearchModel(List<string> tagNames = default, List<WorkItemTypeModel> entityTypes = default, string nameOrId = default, List<Guid> includeIds = default, List<Guid> excludeIds = default, List<Guid> projectIds = default, string name = default, List<Guid> ids = default, List<long> globalIds = default, Dictionary<string, List<string>> attributes = default, bool? isDeleted = default, List<Guid> sectionIds = default, List<Guid> namespaceIds = default, List<Guid> createdByIds = default, List<Guid> modifiedByIds = default, List<WorkItemStates> states = default, List<WorkItemPriorityModel> priorities = default, List<WorkItemSourceTypeModel> sourceTypes = default, List<WorkItemTypeModel> types = default, DateTimeRangeSelectorModel createdDate = default, DateTimeRangeSelectorModel modifiedDate = default, Int64RangeSelectorModel duration = default, Int64RangeSelectorModel medianDuration = default, bool? isAutomated = default, List<string> tags = default, List<string> excludeTags = default, List<Guid> autoTestIds = default, List<Guid> workItemVersionIds = default, WorkItemLinkFilterModel links = default, WorkItemExternalMetadataFilterModel externalMetadata = default, string externalId = default)
+        /// <param name="parameterNames">Collection of work item parameter names to search for.</param>
+        /// <param name="inquiryFilter">Inquiry filter over work item.</param>
+        public TestSuiteWorkItemsSearchModel(List<string> tagNames = default, List<WorkItemTypeModel> entityTypes = default, string nameOrId = default, List<Guid> includeIds = default, List<Guid> excludeIds = default, List<Guid> projectIds = default, string name = default, List<Guid> ids = default, List<long> globalIds = default, Dictionary<string, List<string>> attributes = default, bool? isDeleted = default, List<Guid> sectionIds = default, List<Guid> namespaceIds = default, List<Guid> createdByIds = default, List<Guid> modifiedByIds = default, List<WorkItemStates> states = default, List<WorkItemPriorityModel> priorities = default, List<WorkItemSourceTypeModel> sourceTypes = default, List<WorkItemTypeModel> types = default, DateTimeRangeSelectorModel createdDate = default, DateTimeRangeSelectorModel modifiedDate = default, Int64RangeSelectorModel duration = default, Int64RangeSelectorModel medianDuration = default, bool? isAutomated = default, List<string> tags = default, List<string> excludeTags = default, List<Guid> autoTestIds = default, List<Guid> workItemVersionIds = default, WorkItemLinkFilterModel links = default, WorkItemExternalMetadataFilterModel externalMetadata = default, string externalId = default, List<string> parameterNames = default, IFilter inquiryFilter = default)
         {
             this.TagNames = tagNames;
             this.EntityTypes = entityTypes;
@@ -99,6 +101,8 @@ namespace TestIT.ApiClient.Model
             this.Links = links;
             this.ExternalMetadata = externalMetadata;
             this.ExternalId = externalId;
+            this.ParameterNames = parameterNames;
+            this.InquiryFilter = inquiryFilter;
         }
 
         /// <summary>
@@ -319,6 +323,20 @@ namespace TestIT.ApiClient.Model
         public string ExternalId { get; set; }
 
         /// <summary>
+        /// Collection of work item parameter names to search for
+        /// </summary>
+        /// <value>Collection of work item parameter names to search for</value>
+        [DataMember(Name = "parameterNames", EmitDefaultValue = true)]
+        public List<string> ParameterNames { get; set; }
+
+        /// <summary>
+        /// Inquiry filter over work item
+        /// </summary>
+        /// <value>Inquiry filter over work item</value>
+        [DataMember(Name = "inquiryFilter", EmitDefaultValue = true)]
+        public IFilter InquiryFilter { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -357,6 +375,8 @@ namespace TestIT.ApiClient.Model
             sb.Append("  Links: ").Append(Links).Append("\n");
             sb.Append("  ExternalMetadata: ").Append(ExternalMetadata).Append("\n");
             sb.Append("  ExternalId: ").Append(ExternalId).Append("\n");
+            sb.Append("  ParameterNames: ").Append(ParameterNames).Append("\n");
+            sb.Append("  InquiryFilter: ").Append(InquiryFilter).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

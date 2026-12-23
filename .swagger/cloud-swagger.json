@@ -46012,6 +46012,26 @@
             },
             "description": "Specifies a work item last editor IDs to search for",
             "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Specifies inquiry filter over result.",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -51599,6 +51619,34 @@
             "type": "string",
             "description": "External identifier of the work item",
             "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -54175,6 +54223,34 @@
             "type": "string",
             "description": "External identifier of the work item",
             "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -54437,6 +54513,34 @@
           "externalId": {
             "type": "string",
             "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
             "nullable": true
           }
         },
@@ -55027,6 +55131,34 @@
           "externalId": {
             "type": "string",
             "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
             "nullable": true
           }
         },
@@ -55679,6 +55811,34 @@
           "externalId": {
             "type": "string",
             "description": "External identifier of the work item",
+            "nullable": true
+          },
+          "parameterNames": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Collection of work item parameter names to search for",
+            "nullable": true
+          },
+          "inquiryFilter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IFilter"
+              }
+            ],
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CompositeFilter"
+              },
+              {
+                "$ref": "#/components/schemas/Filter"
+              },
+              {
+                "$ref": "#/components/schemas/CollectionFilter"
+              }
+            ],
+            "description": "Inquiry filter over work item",
             "nullable": true
           }
         },

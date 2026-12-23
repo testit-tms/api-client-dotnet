@@ -35,6 +35,8 @@ Name | Type | Description | Notes
 **Links** | [**WorkItemLinkFilterModel**](WorkItemLinkFilterModel.md) | Specifies a work item filter by its links | [optional] 
 **ExternalMetadata** | [**WorkItemExternalMetadataFilterModel**](WorkItemExternalMetadataFilterModel.md) | Specifies work item filter by its external metadata | [optional] 
 **ExternalId** | **string** | External identifier of the work item | [optional] 
+**ParameterNames** | **List&lt;string&gt;** | Collection of work item parameter names to search for | [optional] 
+**InquiryFilter** | [**IFilter**](IFilter.md) | Inquiry filter over work item | [optional] 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
