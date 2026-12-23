@@ -58,7 +58,8 @@ namespace TestIT.ApiClient.Model
         /// <param name="workItemCreatedByIds">Specifies a work item creator IDs to search for.</param>
         /// <param name="workItemModifiedDate">Specifies a work item range of last modification date to search for.</param>
         /// <param name="workItemModifiedByIds">Specifies a work item last editor IDs to search for.</param>
-        public TestPlanTestPointsSearchApiModel(List<Guid> testSuiteIds = default, List<long> workItemGlobalIds = default, Int64RangeSelectorModel workItemMedianDuration = default, List<TestPointStatus> statuses = default, List<string> statusCodes = default, List<WorkItemPriorityModel> priorities = default, bool? isAutomated = default, string name = default, List<Guid> configurationIds = default, List<Guid?> testerIds = default, Int64RangeSelectorModel duration = default, List<Guid> sectionIds = default, DateTimeRangeSelectorModel createdDate = default, List<Guid> createdByIds = default, DateTimeRangeSelectorModel modifiedDate = default, List<Guid> modifiedByIds = default, List<string> tags = default, List<string> excludeTags = default, Dictionary<string, List<string>> attributes = default, DateTimeRangeSelectorModel workItemCreatedDate = default, List<Guid> workItemCreatedByIds = default, DateTimeRangeSelectorModel workItemModifiedDate = default, List<Guid> workItemModifiedByIds = default)
+        /// <param name="inquiryFilter">Specifies inquiry filter over result..</param>
+        public TestPlanTestPointsSearchApiModel(List<Guid> testSuiteIds = default, List<long> workItemGlobalIds = default, Int64RangeSelectorModel workItemMedianDuration = default, List<TestPointStatus> statuses = default, List<string> statusCodes = default, List<WorkItemPriorityModel> priorities = default, bool? isAutomated = default, string name = default, List<Guid> configurationIds = default, List<Guid?> testerIds = default, Int64RangeSelectorModel duration = default, List<Guid> sectionIds = default, DateTimeRangeSelectorModel createdDate = default, List<Guid> createdByIds = default, DateTimeRangeSelectorModel modifiedDate = default, List<Guid> modifiedByIds = default, List<string> tags = default, List<string> excludeTags = default, Dictionary<string, List<string>> attributes = default, DateTimeRangeSelectorModel workItemCreatedDate = default, List<Guid> workItemCreatedByIds = default, DateTimeRangeSelectorModel workItemModifiedDate = default, List<Guid> workItemModifiedByIds = default, IFilter inquiryFilter = default)
         {
             this.TestSuiteIds = testSuiteIds;
             this.WorkItemGlobalIds = workItemGlobalIds;
@@ -83,6 +84,7 @@ namespace TestIT.ApiClient.Model
             this.WorkItemCreatedByIds = workItemCreatedByIds;
             this.WorkItemModifiedDate = workItemModifiedDate;
             this.WorkItemModifiedByIds = workItemModifiedByIds;
+            this.InquiryFilter = inquiryFilter;
         }
 
         /// <summary>
@@ -248,6 +250,13 @@ namespace TestIT.ApiClient.Model
         public List<Guid> WorkItemModifiedByIds { get; set; }
 
         /// <summary>
+        /// Specifies inquiry filter over result.
+        /// </summary>
+        /// <value>Specifies inquiry filter over result.</value>
+        [DataMember(Name = "inquiryFilter", EmitDefaultValue = true)]
+        public IFilter InquiryFilter { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -278,6 +287,7 @@ namespace TestIT.ApiClient.Model
             sb.Append("  WorkItemCreatedByIds: ").Append(WorkItemCreatedByIds).Append("\n");
             sb.Append("  WorkItemModifiedDate: ").Append(WorkItemModifiedDate).Append("\n");
             sb.Append("  WorkItemModifiedByIds: ").Append(WorkItemModifiedByIds).Append("\n");
+            sb.Append("  InquiryFilter: ").Append(InquiryFilter).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -27,7 +27,7 @@
 | 5.7     | 5.5.6-TMS-5.7   |
 | 5.8     | 5.6.0-TMS-5.8   |
 | 6.0     | 5.6.1-TMS-6.0   |
-| Cloud   | 5.5.0 +         |
+| Cloud   | 5.5.10 +        |
 
 1. For current versions, see the releases tab.
 2. Starting with 5.2, we have added a TMS postscript, which means that the utility is compatible with a specific enterprise version.
